@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node score.js  ->  score.wav next to this file   (10 s, 48 kHz stereo, all made in code, fixed seed)
+// node score.js [out.wav]  (default: score.wav next to this file)   (10 s, 48 kHz stereo, all made in code, fixed seed)
 // dry wind 0-5 | two shuffling steps 0.5, 1.05 | sigh 1.6 | tin can clinks 2.4, 2.9 + slosh | four water drops
 // 3.34-4.14 | warm pad swelling D -> G -> D from 4.1 | brush swishes while the world repaints | rising stem tone |
 // petal plucks 6.9 | birdsong 6.8+ | soft hat pat 8.0 | gentle chime 8.5
@@ -103,5 +103,5 @@ const gain = 0.8 / peak, buf = Buffer.alloc(44 + N * 4);
 buf.write('RIFF', 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
 buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(N * 4, 40);
 for (let i = 0; i < N; i++) { buf.writeInt16LE(Math.round(L[i] * gain * 32767), 44 + i * 4); buf.writeInt16LE(Math.round(R[i] * gain * 32767), 46 + i * 4); }
-const out = path.join(path.dirname(fileURLToPath(import.meta.url)), 'score.wav');
+const out = process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), 'score.wav');
 fs.writeFileSync(out, buf); console.log('wrote ' + out + ' peak ' + peak.toFixed(3));

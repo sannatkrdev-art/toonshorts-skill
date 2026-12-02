@@ -133,7 +133,9 @@ function encode(dir, want, last, out, wav, startSec) {
   if (wav) args.push('-i', wav);
   args.push('-map', '0:v:0');
   if (wav) {
-    const trim = startSec > 0 ? `atrim=start=${startSec},asetpts=PTS-STARTPTS` : '';
+    // a part render (--from/--to) uses only that part of the sound, so the loudness is set on what is heard
+    const endSec = startSec + n / FPS;
+    const trim = `atrim=start=${startSec.toFixed(4)}:end=${endSec.toFixed(4)},asetpts=PTS-STARTPTS`;
     args.push('-map', '1:a:0', '-af', loudnessFilter(wav, trim), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');
   }
   args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS),
