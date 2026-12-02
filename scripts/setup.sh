@@ -58,13 +58,41 @@ if command -v npm >/dev/null; then
     [ -f "$d/film.html" ] || continue
     [ -e "$d/node_modules" ] || [ -L "$d/node_modules" ] || ln -s ../../kits/base/node_modules "$d/node_modules"
   done
-  # and a tools link, so examples can be rendered in place: node tools/still.js film.html 1 out/a.jpg
+  # and tools + lib links, so examples render in place: node tools/still.js film.html 1 out/a.jpg
   for d in "$SKILL"/examples/*/; do
     [ -f "$d/film.html" ] || continue
     [ -e "$d/tools" ] || [ -L "$d/tools" ] || ln -s ../../kits/base/tools "$d/tools"
+    [ -e "$d/lib" ] || [ -L "$d/lib" ] || ln -s ../../kits/base/lib "$d/lib"
   done
 else
   OK=0; say npm "MISSING (comes with node)"
+fi
+
+# --- optional integrations (never required, never added automatically)
+echo
+echo "optional:"
+if command -v claude >/dev/null; then
+  # `claude mcp list` checks each server; allow up to 40 s. Only "configured / connected" is printed, never URLs or keys.
+  MCP=$(perl -e 'alarm 40; exec @ARGV' claude mcp list 2>/dev/null || true)
+  EXA=$(printf '%s\n' "$MCP" | grep -i 'mcp\.exa\.ai\|^exa' | head -1)
+  if [ -n "$EXA" ]; then
+    if printf '%s' "$EXA" | grep -qi 'connected'; then say exa "MCP server configured and connected (web research)"
+    else say exa "MCP server configured but not connected right now (check: claude mcp list)"; fi
+  else
+    say exa "not configured. Optional, for fresh research. Add it (free, works without a key at a low rate limit):"
+    echo "           claude mcp add --transport http exa https://mcp.exa.ai/mcp"
+    echo "           with a key (more requests; free credits at https://dashboard.exa.ai/api-keys), run in YOUR terminal:"
+    echo '           claude mcp add --transport http exa https://mcp.exa.ai/mcp --header "x-api-key: $EXA_API_KEY"'
+    echo "           Without Exa the built-in web search and fetch are used."
+  fi
+else
+  say exa "unknown (the claude command is not on PATH; check with /mcp inside Claude Code)"
+fi
+if [ -n "${ELEVENLABS_API_KEY:-}" ]; then say elevenlabs "ELEVENLABS_API_KEY is set (voice-over with scripts/voice.py)"
+else
+  say elevenlabs "ELEVENLABS_API_KEY is not set. Optional, for natural voice-over. Get a key at elevenlabs.io"
+  echo "           (Developers > API keys), then in YOUR terminal (never in chat): export ELEVENLABS_API_KEY=..."
+  echo "           Without it: scripts/voice.py --engine say (macOS voice) or --dry-run (silent timings)."
 fi
 
 echo

@@ -23,7 +23,7 @@ DIR="$(cd "$DIR" && pwd)"
 # 2. the style example on top (replaces the starter film.html and src/)
 if [ "$STYLE" != blank ]; then
   rm -rf "$DIR/src" "$DIR/film.html"
-  ( cd "$SKILL/examples/$STYLE" && tar --exclude node_modules --exclude tools --exclude out --exclude '*.wav' --exclude '*.mp4' --exclude README.md -cf - . ) | ( cd "$DIR" && tar -xf - )
+  ( cd "$SKILL/examples/$STYLE" && tar --exclude node_modules --exclude tools --exclude lib --exclude out --exclude '*.wav' --exclude '*.mp4' --exclude README.md -cf - . ) | ( cd "$DIR" && tar -xf - )
   cp "$SKILL/examples/$STYLE/README.md" "$DIR/STYLE_NOTES.md" 2>/dev/null || true
 fi
 # 3. shared node packages through a link (installed once by setup.sh)
@@ -32,6 +32,10 @@ else echo "note: node packages are missing; run $SKILL/scripts/setup.sh, then: l
 # 4. BIBLE.md with the story table
 DURLINE=$(cd "$DIR" && grep -n 'DUR *= *[0-9.]*' src/*.js 2>/dev/null | head -1 || true)
 CODEDUR=$(echo "$DURLINE" | grep -o 'DUR *= *[0-9.]*' | grep -o '[0-9.]*$' || true)
+if [ -z "$CODEDUR" ] && grep -q 'Timing.create' "$DIR"/src/*.js 2>/dev/null && [ -f "$DIR/voice.json" ]; then
+  CODEDUR=$(python3 -c "import json,sys; print(round(json.load(open(sys.argv[1]))['duration'] + 1.2, 1))" "$DIR/voice.json" 2>/dev/null || echo 15)
+  VOICED=1
+fi
 [ -z "$CODEDUR" ] && CODEDUR=10
 DUR=${WANT:-$CODEDUR}
 B1=$(awk -v d="$DUR" 'BEGIN{printf "%.1f", d*0.2}'); B2=$(awk -v d="$DUR" 'BEGIN{printf "%.1f", d*0.6}'); B3=$(awk -v d="$DUR" 'BEGIN{printf "%.1f", d*0.85}')
@@ -41,7 +45,11 @@ mkdir -p "$DIR/out"
 printf 'out/\nnode_modules\n*.wav\n*.mp4\n.DS_Store\n' > "$DIR/.gitignore"
 if command -v git >/dev/null; then (cd "$DIR" && git init -q 2>/dev/null && echo "git repo made (commit before every long render)"); fi
 echo "project ready: $DIR  (style: $STYLE, story table for ${DUR} s, the code is ${CODEDUR} s now)"
-if [ "$DUR" != "$CODEDUR" ]; then
+if [ -n "${VOICED:-}" ]; then
+  echo "  this film's length follows voice.json (voice length + 1.2 s). Write script.json, then:"
+  echo "    python3 $SKILL/scripts/voice.py script.json . [--engine say | --dry-run]"
+  echo "    node tools/score.js cues.json out/score.wav && python3 $SKILL/scripts/mix.py . out/score.wav auto out/mix.wav"
+elif [ "$DUR" != "$CODEDUR" ]; then
   echo "  change the length in the code: set window.DUR = $DUR in $(echo "$DURLINE" | cut -d: -f1-2) (file:line)"
   CL=$(cd "$DIR" && grep -n 'clamp(+t, 0, [0-9.]*)\|clamp(t, 0, [0-9.]*)' src/*.js 2>/dev/null | head -3 || true)
   [ -n "$CL" ] && echo "  and the time clamp in window.seek:" && echo "$CL" | sed 's/^/    /'

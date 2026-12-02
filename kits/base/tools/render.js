@@ -125,13 +125,15 @@ function encodeAudio(wav, startSec, durSec, m4a) {
   const base = `atrim=start=${startSec.toFixed(4)},asetpts=PTS-STARTPTS,apad,atrim=end=${durSec.toFixed(4)},asetpts=PTS-STARTPTS`;
   const m0 = measure(wav, base);
   console.log(`audio in: ${m0.I} LUFS integrated, true peak ${m0.TP} dBFS (this part, ${durSec.toFixed(2)} s)`);
-  let g = Number.isFinite(m0.I) ? TARGET_I - m0.I : 0, limDb = -2.0, m = null;
+  const silent = !Number.isFinite(m0.I) || m0.I < -50;      // near-silent (e.g. a dry-run voice): never boost noise
+  if (silent) console.warn('WARNING: the sound in this part is silent or almost silent; it is not made louder');
+  let g = silent ? 0 : TARGET_I - m0.I, limDb = -2.0, m = null;
   for (let k = 1; k <= 6; k++) {
     const lim = Math.pow(10, limDb / 20).toFixed(4);
     const f = `${base},volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${lim}:attack=1:release=50:level=false,aresample=48000`;
     ff(['-i', wav, '-vn', '-af', f, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', durSec.toFixed(4), m4a]);
     m = measure(m4a);
-    if (!Number.isFinite(m.I)) { console.warn('WARNING: the sound is silent in this part'); break; }
+    if (silent || !Number.isFinite(m.I)) break;
     const okI = Math.abs(m.I - TARGET_I) <= 0.5, okTP = m.TP <= MAX_TP;
     if (okI && okTP) break;
     if (k === 6) { console.warn(`WARNING: audio ended at ${m.I} LUFS, true peak ${m.TP} dBTP after 6 rounds`); break; }
@@ -165,8 +167,8 @@ function encode(dir, want, last, out, wav, startSec) {
   return m;
 }
 
-// A stamp of everything that decides how a frame looks: film.html, every file under src/, window.DUR and
-// FILM_QUERY. Frames left from an older version of the code are deleted, never mixed with new ones.
+// A stamp of everything that decides how a frame looks: film.html, every file under src/ and lib/, voice.js,
+// window.DUR and FILM_QUERY. Frames left from an older version of the code are deleted, never mixed with new ones.
 function codeStamp(pageFile, dur) {
   const h = crypto.createHash('sha256');
   const root = path.dirname(path.resolve(pageFile));
@@ -180,6 +182,8 @@ function codeStamp(pageFile, dur) {
     }
   };
   walk(path.join(root, 'src'));
+  walk(path.join(root, 'lib'));
+  for (const f of ['voice.js']) if (fs.existsSync(path.join(root, f))) add(path.join(root, f));
   h.update(`DUR=${dur};FPS=${FPS};Q=${process.env.FILM_QUERY || ''}`);
   return h.digest('hex').slice(0, 16);
 }
