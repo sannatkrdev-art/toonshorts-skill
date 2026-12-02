@@ -24,7 +24,8 @@ node packages. If something is missing, give the user the exact install line it 
 it is fixed.
 
 ### 2. Topic (offer choices, then wait)
-Read `references/topics.md`.
+Read `references/topics.md` (the niche guide). The 200 ready ideas are in `references/idea-bank.md`,
+one section per niche: read only the section for the niche in play, not the whole file.
 - If the user has no topic: ask what they enjoy and which language they post in, then use section 5
   ("How to pick your niche") to suggest 2 or 3 niches with one line of proof each, and 3 ready ideas
   from the idea bank for the niche they pick.
@@ -39,7 +40,9 @@ Read `references/topics.md`.
 ### 3. Script (show it, then wait)
 Read `references/story-formula.md` and `references/hooks.md`.
 1. Pick the structure that fits the topic (the file says when to use each) and the length: a silent
-   10 s gag, or a narrated 20 to 60 s story.
+   10 s gag, a captioned silent fact of 12 to 20 s (no voice; the usual choice for a beginner with no
+   microphone), or a narrated 20 to 60 s story. If the film has on-screen captions, read the captions
+   part of `references/voice-and-sound.md` now, because captions are designed with the storyboard.
 2. Write 3 hook options (English, plus Hinglish or the user's language if they post in it) and the
    first-frame picture for each.
 3. Write the script as a table: line, seconds, what is on screen. One visual idea per line.
@@ -64,8 +67,10 @@ table and wait for a yes.
 Rework the style example into the new film: keep its engine, helpers and look; replace the characters,
 scene and timeline. Follow the page contract in `build-rules.md`: `window.DUR`, `window.seek(t)`, every
 frame a pure function of `t`, fixed seeds, no network, no downloaded pictures or fonts.
-- One still early: `node tools/still.js film.html <t> out/still.jpg`. Read it. Fix the look first.
-- Then the two sheets: `node tools/shoot.js film.html out/review.jpg auto`. Read both.
+- One still early: `node tools/still.js film.html <t> out/still.jpg 0.5`. Read it. Fix the look first.
+- Then the review sheets: `node tools/shoot.js film.html out/review.jpg auto` (360 px cells, full size,
+  and one with the safe-area box drawn on every frame). Read them all.
+- Run the determinism check from `build-rules.md` once the timeline is in place.
 - `node tools/bench.js film.html` before any long render (aim for under 1.5 s per frame).
 For a long or hard film, plan and review yourself and give the building to a helper with
 `references/helper-brief.md`: one clip per helper, numbered fix lists, at most two helpers at a time.
@@ -75,6 +80,8 @@ Go through section 6 of `build-rules.md` on the 360 px sheet and the full-size s
 - Would a stranger name the style in one second?
 - Is the story clear with the sound off?
 - Is the character large and readable in the 360 px cell? Any empty, dark, broken or clipped frame?
+- On the safe-area sheet: is every caption and every key action inside the box on every frame? Fix this
+  before the full render, not after.
 - Is the first frame a good thumbnail? Does the end hold a clear pose?
 Fix and repeat until you would post it yourself. Weak parts are fixed, reframed or cut, never excused.
 

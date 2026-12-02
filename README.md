@@ -27,7 +27,7 @@ It bundles three things in one place:
 ## Install
 
 ```bash
-git clone https://github.com/OWNER/toonshorts-skill.git ~/.claude/skills/toonshorts
+git clone https://github.com/sannatkrdev-art/toonshorts-skill.git ~/.claude/skills/toonshorts
 ```
 ```bash
 ~/.claude/skills/toonshorts/scripts/setup.sh
@@ -59,7 +59,7 @@ so one film renders in 1 to 10 minutes. See `references/styles.md` for the full 
 ## What is inside
 
 - `SKILL.md`: the nine stages.
-- `references/topics.md`: the topic bank.
+- `references/topics.md`: the niche guide. `references/idea-bank.md`: the 200 ideas.
 - `references/story-formula.md`, `hooks.md`: how to write the Short.
 - `references/voice-and-sound.md`, `posting.md`, `money-and-rules.md`.
 - `references/styles.md` and `references/styles/<style>.md`: the style table and one build guide each.
