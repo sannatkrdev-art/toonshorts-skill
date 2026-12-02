@@ -20,7 +20,7 @@ All sources were read on **2 December 2026** unless a line gives another date. P
 4. [What the platforms say about AI voices](#4-what-the-platforms-say-about-ai-voices)
 5. [Speaking pace](#5-speaking-pace)
 6. [Timing shots to the voice](#6-timing-shots-to-the-voice)
-7. [Captions](#7-captions)
+7. [Captions](#7-captions) (7.1 [size and position](#71-caption-size-and-position-on-a-1080x1920-frame))
 8. [Music and sound effects](#8-music-and-sound-effects)
 9. [Loudness](#9-loudness)
 10. [The no-voice option](#10-the-no-voice-option)
@@ -159,12 +159,35 @@ What the format guides agree on:
 
 Rules for this skill:
 - **Position follows `references/build-rules.md`**, not another channel's habit. Readable text stays inside the safe area. The top and bottom of the frame are covered by the app.
-- **Large and few.** One or two words. Thick letters with an outline or a soft shadow so they read on any background.
+- **Large and few.** One or two words at a time in a voiced film. Thick letters with an outline or a soft shadow so they read on any background.
+- **The exception: a captioned silent fact** (shape H in `references/story-formula.md`). There the captions carry the whole fact: about 6–8 words per caption, two lines at most, each on screen for words × 0.4 s and at least 1.5 s, about 25–40 words in all. Sizes are in section 7.1.
 - **Never over a face or the key object.**
 - **Highlight the one word that matters** in a second colour: the number, the name, the twist.
 - **Draw captions in code**, at the word times from section 6. Do not rely on a platform's auto-captions for the main text.
 - **One script only.** Do not mix Devanagari and Roman letters in the same caption style.
 - **Think about dubbing.** Burned-in captions do not change when the audio language changes. If you plan to add other languages, keep burned-in words to numbers, names and two-word labels (`references/topics.md` section 7.2).
+
+### 7.1 Caption size and position on a 1080x1920 frame
+
+These numbers keep captions inside the safe box in `references/build-rules.md` section 3: all action and all readable text inside **x 90–990, y 450–1450**. The app hides about y < 250 and y > 1480, and puts buttons on the right edge.
+
+The sizes are working rules for this skill, worked out from the frame size. They are not measured from other channels.
+
+| Item | Rule |
+| --- | --- |
+| Box width | 900 px (x 90–990). Keep the text itself to about 820 px, so the outline or panel also fits. |
+| Font | A bold sans-serif (a system font, drawn in code). |
+| Size, one or two words (voiced films) | 96–140 px. |
+| Size, 6–8 words (shape H) | 64–80 px, **two lines at most**. |
+| Characters per line | About 14–18 at 72 px; up to about 20–22 at 64 px. Rule of thumb: a bold sans letter averages a little over half the font size in width (about 40 px at 72 px), so 18 characters is about 720–780 px. Measure each line with `ctx.measureText` and break it before it passes 820 px. |
+| Which size | Plain English words average about 5 to 6 characters with the space. Two lines of 14–18 characters hold about 5 or 6 words, so use 72–80 px for captions of up to 6 words. For 7–8 words, or long words, drop to 64 px. If it still needs a third line, cut words. |
+| Line height | 1.15 × the font size (72 px → about 83 px per line; two lines → about 166 px). |
+| Contrast | White or light text with a dark outline (about 6–8 px at 72 px) or a dark panel behind it (about 80% opacity, 24 px padding). The text must read on every background it crosses. |
+| Position, lower | Block centre at about y 1250–1330. A two-line block with a panel is about 215–235 px tall, so a centre above about 1330 keeps its bottom edge at or above y 1450. Do not put the centre lower, even though y 1400 looks free on a computer screen. |
+| Position, upper | Block in the upper action area, about y 450–700 (top edge at or below y 450). Use it when the key object sits low in the frame. |
+| Never | Above y 450 or below y 1450 for any part of the block. Never over a face or the key object. Never right of x 990. |
+
+Check every caption on the safe-area guide (`film.html?guides=1`, see `references/build-rules.md`) and on a phone before you export.
 
 ---
 
@@ -237,11 +260,11 @@ A film with no narrator is a real choice, not a shortcut.
 - **It has evidence behind it.** 35% of 943 viral Shorts had no speech in the first 3 seconds ([ViralMint](https://viralmint.net/blog/viral-hooks-data-study/)). Shorts of 10 seconds or less had the highest breakout rate in a sample of 48,804 ([Returbe](https://returbe.com/blog/how-long-should-a-youtube-short-be)).
 - **It has no voice licence to worry about.**
 
-Where it fits: the silent ten-second gag, "numbers made visible", size comparisons, simple how-it-works loops, and maps. See shape F in `references/story-formula.md`.
+Where it fits: the silent ten-second gag, "numbers made visible", size comparisons, simple how-it-works loops, and maps. See shape F (silent gag) and shape H (captioned silent fact) in `references/story-formula.md`.
 
 What it needs instead:
 - A picture that explains itself in the first frame.
-- Two to six on-screen words in total, or none.
+- For the silent gag (shape F) only: two to six on-screen words in total, or none. A captioned silent fact (shape H) is different: its captions carry the fact, about 25–40 words in all. Follow shape H in `references/story-formula.md` and the sizes in section 7.1.
 - Stronger sound design. Every action gets a sound. The reveal gets silence, then one sound.
 - A clean loop.
 
@@ -292,7 +315,7 @@ Instagram: we found no verified equivalent for Reels. Treat a Reel as one langua
 - [ ] The first word starts in the first half second (or the opening is silent on purpose).
 - [ ] Every shot starts on, or just before, its sentence.
 - [ ] The reveal picture lands on the reveal word.
-- [ ] Captions are one or two words, inside the safe area, never over a face.
+- [ ] Captions are one or two words (voiced film) or at most 6–8 words in two lines (shape H), inside x 90–990 and y 450–1450, never over a face.
 - [ ] All music and effects are code-made, self-recorded, or licensed for the platform you post on.
 - [ ] Every word is clear on a phone speaker.
 - [ ] Loudness is about −14 LUFS, true peak under −1 dB.

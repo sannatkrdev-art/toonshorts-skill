@@ -98,7 +98,7 @@ A second, smaller study of 869 Shorts from 45 large Indian channels compared eac
 Each card has:
 
 - **Why it can work**: the reason in plain words. This is reasoning, not proof.
-- **English** and **Hinglish**: an original first line. Every true example uses a fact from the idea bank in `references/topics.md` section 4 or its false-facts table in section 6.4, where the source links are. Check the fact again before you use it.
+- **English** and **Hinglish**: an original first line. Every true example uses a fact from the idea bank in `references/idea-bank.md` (one section per niche) or the false-facts table in `references/topics.md` section 6.4, where the source links are. Check the fact again before you use it.
 - **Fits**: niches from `references/topics.md`.
 - **First frame**: what to draw at time zero. Keep faces and key objects inside the safe area in `references/build-rules.md`.
 
@@ -393,4 +393,4 @@ Why this is also a platform rule, not only good manners:
 | A strong picture and few words | Group 7 (25–28) |
 | A made-up world | Pattern 20 |
 
-Then write **three** hooks for the same script from three different groups. Read each aloud with the first frame in mind. Keep the one where a stranger would understand the topic and the strange thing with the sound off. That test is item 1 and item 3 of the checklist in `references/story-formula.md` section 11.
+Then write **three** hooks for the same script from three different groups. Read each aloud with the first frame in mind. Keep the one where a stranger would understand the topic and the strange thing with the sound off. That test is item 1 and item 3 of the checklist in `references/story-formula.md` section 12.

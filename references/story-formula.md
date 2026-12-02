@@ -1,6 +1,6 @@
 # Story formula
 
-This file is how you write the script. It has seven story shapes, the pacing numbers behind them, a fill-in template for each, a step-by-step way to turn one fact into a script, and a checklist to score a draft.
+This file is how you write the script. It has eight story shapes, the pacing numbers behind them, a fill-in template for each, a step-by-step way to turn one fact into a script, and a checklist to score a draft.
 
 All sources were read on **2 December 2026** unless a line gives another date. Raw notes and every link are in `research/craft-notes.md`.
 
@@ -15,7 +15,7 @@ All sources were read on **2 December 2026** unless a line gives another date. R
 ## Contents
 
 1. [Pacing: what the numbers say](#1-pacing-what-the-numbers-say)
-2. [The seven shapes on one screen](#2-the-seven-shapes-on-one-screen)
+2. [The eight shapes on one screen](#2-the-eight-shapes-on-one-screen)
 3. [Shape A: contradiction explainer](#3-shape-a-contradiction-explainer)
 4. [Shape B: seven-beat comedy escalation](#4-shape-b-seven-beat-comedy-escalation)
 5. [Shape C: the "what if" ladder](#5-shape-c-the-what-if-ladder)
@@ -23,9 +23,10 @@ All sources were read on **2 December 2026** unless a line gives another date. R
 7. [Shape E: true story with a twist](#7-shape-e-true-story-with-a-twist)
 8. [Shape F: silent ten-second gag](#8-shape-f-silent-ten-second-gag)
 9. [Shape G: rule-world story](#9-shape-g-rule-world-story)
-10. [From one fact to a script, step by step](#10-from-one-fact-to-a-script-step-by-step)
-11. [Scoring checklist for a draft](#11-scoring-checklist-for-a-draft)
-12. [What is not proven](#12-what-is-not-proven)
+10. [Shape H: captioned silent fact](#10-shape-h-captioned-silent-fact)
+11. [From one fact to a script, step by step](#11-from-one-fact-to-a-script-step-by-step)
+12. [Scoring checklist for a draft](#12-scoring-checklist-for-a-draft)
+13. [What is not proven](#13-what-is-not-proven)
 
 ---
 
@@ -115,7 +116,7 @@ YouTube Studio shows "stayed to watch" (the share of times viewers kept watching
 
 ---
 
-## 2. The seven shapes on one screen
+## 2. The eight shapes on one screen
 
 | Shape | Length | Words | Voice | Best for (niche in `topics.md`) | Difficulty |
 | --- | --- | --- | --- | --- | --- |
@@ -126,6 +127,7 @@ YouTube Studio shows "stayed to watch" (the share of times viewers kept watching
 | E. True story with a twist | 45–60 s | 110–150 | Storyteller | True stories, clever escapes, biography | Medium |
 | F. Silent ten-second gag | 8–12 s | 0 | None | Any page as a "palate cleanser"; works in every language | Easy to write, hard to make funny |
 | G. Rule-world story | 50–75 s | 130–190 | First person | Rule-world fiction | Hard (needs heart) |
+| H. Captioned silent fact | 12–20 s | 25–40 (on-screen captions) | None; captions carry the fact | Sounds fake but true, numbers made visible, geography, odd true history, space | Easy to write, medium to time |
 
 Every worked example below is original to this skill. True facts carry a source. Check them again yourself before you post: `references/topics.md` section 6 shows how.
 
@@ -268,7 +270,7 @@ Copy the structure. Never copy a story, a title or a character design from anoth
 | 6 | 35–38 s | Button that loops | 5–8 | The gap between real and imagined, in one line. |
 
 **Worked example: "Fold a paper to the Moon".**
-Sources: the record of twelve folds is on [Britney Gallivan, Wikipedia](https://en.wikipedia.org/wiki/Britney_Gallivan) (checked for `references/topics.md`). The rest is arithmetic you can redo: a 0.1 mm sheet doubled 10 times is 10.2 cm; 20 times is 104.9 m; 27 times is 13.4 km; 30 times is 107 km; 42 times is 439,805 km. Mount Everest is about 8.8 km high. The usual line for the edge of space is 100 km ([Kármán line](https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line)). The Moon is about 384,400 km away on average ([Lunar distance](https://en.wikipedia.org/wiki/Lunar_distance)). The 0.1 mm sheet is an assumption. Say "about" on screen.
+Sources: the record of twelve folds is on [Britney Gallivan, Wikipedia](https://en.wikipedia.org/wiki/Britney_Gallivan) (checked for the idea bank, `references/idea-bank.md` section 3). The rest is arithmetic you can redo: a 0.1 mm sheet doubled 10 times is 10.2 cm; 20 times is 104.9 m; 27 times is 13.4 km; 30 times is 107 km; 42 times is 439,805 km. Mount Everest is about 8.8 km high. The usual line for the edge of space is 100 km ([Kármán line](https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line)). The Moon is about 384,400 km away on average ([Lunar distance](https://en.wikipedia.org/wiki/Lunar_distance)). The 0.1 mm sheet is an assumption. Say "about" on screen.
 
 | # | Line (voice) | Picture |
 | --- | --- | --- |
@@ -337,7 +339,7 @@ Source: [Trap (plumbing), Wikipedia](https://en.wikipedia.org/wiki/Trap_%28plumb
 | 8 | So the cheapest lock in your house is a cup of water. | A small padlock icon made of water. |
 | 9 | And if a sink is not used for months, the water dries up. That is the smell. | The pool shrinks to nothing. Gas slips through. Cupboard door, as in line 1. |
 
-Count: 113 words, about 45 seconds at 2.5 words per second. That is longer than the 38 seconds in the beat sheet. To fix it, cut line 2 and merge lines 3 and 4. The draft is left long here on purpose: it shows what the scoring checklist in section 11 catches.
+Count: 113 words, about 45 seconds at 2.5 words per second. That is longer than the 38 seconds in the beat sheet. To fix it, cut line 2 and merge lines 3 and 4. The draft is left long here on purpose: it shows what the scoring checklist in section 12 catches.
 
 **Fill-in template.**
 
@@ -398,7 +400,7 @@ Source: [Elisha Otis, Wikipedia](https://en.wikipedia.org/wiki/Elisha_Otis) (rea
 | 11 | Here is the part people miss. He was the safest person in the room. | Close on the brake holding. |
 | 12 | The danger was the trick. The brake was the show. | Back to the low angle of line 1, now calm. |
 
-Count: 126 words, about 50 seconds at 2.5 words per second. Honest notes on this draft: "a hand's width" and the empty order book are our pictures, not recorded facts. The scoring checklist in section 11 flags them. Either confirm them or change line 9 to "The platform dropped a little. And stopped." and line 6's picture to people walking past.
+Count: 126 words, about 50 seconds at 2.5 words per second. Honest notes on this draft: "a hand's width" and the empty order book are our pictures, not recorded facts. The scoring checklist in section 12 flags them. Either confirm them or change line 9 to "The platform dropped a little. And stopped." and line 6's picture to people walking past.
 
 **Fill-in template.**
 
@@ -493,7 +495,7 @@ RESET:            [IT UNDOES ITSELF, SO THE LAST FRAME = THE FIRST FRAME]
 | 8 | 52–58 s | The quiet ending | 12–18 | A truth, a choice, or a price shown. |
 
 **Worked example (fiction): "One centimetre".**
-Premise from the idea bank in `references/topics.md` section 4.16 (original to this skill).
+Premise from the idea bank in `references/idea-bank.md` section 10 (original to this skill).
 
 | # | Line (voice, first person) | Picture |
 | --- | --- | --- |
@@ -529,9 +531,70 @@ Count: 133 words, about 53 seconds at 2.5 words per second.
 
 ---
 
-## 10. From one fact to a script, step by step
+## 10. Shape H: captioned silent fact
 
-Use this with any line from the idea bank in `references/topics.md` section 4.
+**What it is.** One true fact told with no voice. Short on-screen captions carry the fact, the picture proves it, and sound effects keep the rhythm.
+
+**When to use it.** The fact is a date, a number or a comparison that reads faster than it sounds. You do not want to record a voice. Many of your viewers watch with the sound off (common on Reels). You want to post the same film in another language: change only the caption text and render again, as a separate upload. YouTube cannot auto-dub a film with no speech, so captions are the only language layer ([YouTube Help](https://support.google.com/youtube/answer/15569972)). Evidence is indirect: 35% of 943 viral Shorts had no speech in the first 3 seconds ([ViralMint](https://viralmint.net/blog/viral-hooks-data-study/), 25 Oct 2026, vendor). No study of captioned silent fact Shorts as such was found.
+
+**Rules.**
+- The first frame already shows the strange thing. The first caption is on screen **by 0.5 s**. No title card.
+- **Reading speed: plan for 2 to 3 words per second** while a caption is on screen. The viewer reads and watches the picture at the same time, so do not go faster than a calm voice (2.5 words per second, section 1.2).
+- **Each caption: about 6 to 8 words at most**, in two lines at most. Sizes and position are in `references/voice-and-sound.md` section 7.1.
+- **Each caption stays on screen for words × 0.4 s, and never less than about 1.5 s.** 0.4 s per word is 2.5 words per second. So 3 words → 1.2 s, raised to 1.5 s; 6 words → 2.4 s; 8 words → 3.2 s.
+- **Total: about 25 to 40 words for 12 to 20 seconds.** The arithmetic: across the whole film, plan about 2 words per second, a little under the reading speed, because some moments carry no new words (the first half second, the reveal hold, the loop). 12 s × 2 = 24, so about 25 words. 20 s × 2 = 40 words. At 5 to 6 words per caption that is about 5 to 7 captions.
+- One caption at a time. A new caption replaces the old one; it does not stack under it.
+- Never cover the face or the key object. Highlight the one word that matters (the number, the name) in a second colour.
+- Sound: a soft tick or pop as each caption lands, silence and then one sound on the reveal (`references/voice-and-sound.md` section 10).
+- The picture still moves all the time. A caption over a still background is a slideshow ([YouTube Help](https://support.google.com/youtube/answer/1311392)).
+
+**Beat sheet (16 seconds, about 30 words, no voice).**
+
+| # | Time | Beat | Words | What it does |
+| --- | --- | --- | --- | --- |
+| 1 | 0–0.5 s | First picture | 0 | The strange thing is already on screen and moving. |
+| 2 | by 0.5 s, to about 3.5 s | Hook caption | 6–8 | The whole surprise in one caption. On screen for 2.4–3.2 s. |
+| 3 | 3.5–10 s | Fact build | 2 or 3 captions of 3–8 words | The proof: one number, date or name per caption, each with its own picture. |
+| 4 | 10–13 s | Reveal | 3–7 | The comparison or result that pays off the hook. The picture moves first, the caption follows. |
+| 5 | 13–14.5 s | Hold | 0 | No caption. Let the picture land. |
+| 6 | 14.5–16 s | End and loop | 3–6 | A short kicker. The last frame flows back into the first. |
+
+For 12 seconds, use one fact-build caption and a 1 s hold. For 20 seconds, use three fact-build captions.
+
+**Worked example: "Older than the Aztec capital".**
+Idea from `references/idea-bank.md` section 5, idea 1. Sources: [University of Oxford, Wikipedia](https://en.wikipedia.org/wiki/University_of_Oxford) (teaching there by 1096) and [Tenochtitlan, Wikipedia](https://en.wikipedia.org/wiki/Tenochtitlan) (traditional founding date 1325), both checked on 2 Dec 2026 for the idea bank. The gap is our arithmetic: 1325 − 1096 = 229 years. "By 1096" means teaching may have started earlier, so the caption says "at least". Check both pages again before you post.
+
+| # | Time | Caption (line 1 / line 2) | Words | On screen | Picture | Sound |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.3–3.1 s | Oxford is older than / the Aztec capital. | 7 | 2.8 s (7 × 0.4) | Split frame from the first frame: a stone college on the left, a lake city with canoes on the right. Both moving. | Soft tick as the caption lands. |
+| 2 | 3.1–5.1 s | Oxford: teaching / by **1096**. | 4 | 2.0 s (1.6 s, rounded up) | The camera pushes left. Scholars walk under an arch carved "1096". | A bell. |
+| 3 | 5.1–7.1 s | The Aztec capital: / **1325**. | 4 | 2.0 s | The camera slides right. Reeds part, the island city is founded, a counter rolls to 1325. | Water, one drum hit. |
+| 4 | 7.1–9.9 s | Oxford was at least / **229** years old. | 7 | 2.8 s | A timeline grows along the bottom of the action area: Oxford's bar is already long when the city's bar starts. | A rising tone. |
+| 5 | 9.9–11.4 s | (no caption) | 0 | 1.5 s hold | The two bars side by side. The gap glows. | Silence, then one low note. |
+| 6 | 11.4–13.4 s | And Oxford / still teaches. | 4 | 2.0 s | Back to the split frame of line 1. A student runs in late. | The bell again, fading into the first tick. |
+
+Count: 26 words over 13.4 seconds, about 1.9 words per second across the film, inside the 25 to 40 range. Captions 1 and 4 have lines of up to 20 characters, so set them at the smaller size in `references/voice-and-sound.md` section 7.1.
+
+**Fill-in template.**
+
+```text
+LENGTH:          [12–20 s]        TOTAL WORDS: [about 2 x seconds, 25–40]
+FIRST FRAME:     [THE STRANGE THING, ALREADY MOVING. NO TEXT CARD.]
+CAPTION 1 (on screen by 0.5 s, 6–8 words): [THE WHOLE SURPRISE]
+CAPTION 2 (3–8 words):           [PROOF 1: A NUMBER, DATE OR NAME]       + its own picture
+CAPTION 3 (3–8 words):           [PROOF 2]                               + its own picture
+CAPTION 4 (3–7 words):           [THE REVEAL: THE COMPARISON OR RESULT]
+HOLD (1–1.5 s, no words):        [THE PICTURE THAT PROVES IT]
+CAPTION 5 (3–6 words):           [A SHORT KICKER]   <- last frame = first frame
+TIMING:          each caption = words x 0.4 s, at least 1.5 s
+SOURCE:          [LINK, AND THE ARITHMETIC FOR ANY NUMBER YOU WORKED OUT]
+```
+
+---
+
+## 11. From one fact to a script, step by step
+
+Use this with any line from the idea bank in `references/idea-bank.md` (one section per niche).
 
 **Step 1. Write the fact as one plain sentence.** Example: "A U-shaped pipe under a sink holds water that blocks sewer gas."
 
@@ -543,10 +606,11 @@ Use this with any line from the idea bank in `references/topics.md` section 4.
 - "Why is ___ shaped / done like that?" (design → shape D)
 - "Someone risked ___ to prove ___." (person → shape E)
 - "This number is hard to picture: ___." (scale → shape C, or a 15-second version of A)
+- "This reads faster than it sounds: ___." (a date, number or comparison, no person, works with the sound off → shape H)
 
 If you cannot finish any of them, the fact is not a Short yet. Pick another.
 
-**Step 4. Pick the shape and the length.** One clash and no person: A, C or D at 25–45 seconds. A person and a risk: E at 45–60 seconds. Use section 2.
+**Step 4. Pick the shape and the length.** One clash and no person: A, C or D at 25–45 seconds. A person and a risk: E at 45–60 seconds. No voice, or a fact best read with the sound off: H at 12–20 seconds. Use section 2.
 
 **Step 5. Write the last line first.** The last line is the answer or the twist. If the last line is weak, no hook will save the video.
 
@@ -554,13 +618,13 @@ If you cannot finish any of them, the fact is not a Short yet. Pick another.
 
 **Step 7. Fill the middle with the template.** One sentence per row. Next to each sentence, write the picture. If you cannot name a picture, delete the sentence.
 
-**Step 8. Count.** Words ÷ 2.5 = seconds for a calm voice. Cut until it fits the shape's length. Cut adjectives first, then any line that repeats a line.
+**Step 8. Count.** Words ÷ 2.5 = seconds for a calm voice. Cut until it fits the shape's length. Cut adjectives first, then any line that repeats a line. For shape H, add up the caption times instead: each caption is words × 0.4 s, at least 1.5 s.
 
 **Step 9. Read it out loud with a timer.** Mark where you ran out of breath. Split those lines.
 
-**Step 10. Run the checklist in section 11.** Fix every fail. Then show the storyboard table to the user.
+**Step 10. Run the checklist in section 12.** Fix every fail. Then show the storyboard table to the user.
 
-**Worked mini-example.** Fact: "A million seconds is about 11.6 days. A billion seconds is about 31.7 years." (Source and arithmetic: `references/topics.md` section 4.7.)
+**Worked mini-example.** Fact: "A million seconds is about 11.6 days. A billion seconds is about 31.7 years." (Source and arithmetic: `references/idea-bank.md` section 6.)
 - Clash: "Million and billion sound close, but one is a holiday and the other is half a working life."
 - Shape: A, cut down to 15 seconds.
 - Last line first: "That is the gap between a millionaire and a billionaire."
@@ -572,15 +636,15 @@ The fix in the middle of that example is the point: check the number against the
 
 ---
 
-## 11. Scoring checklist for a draft
+## 12. Scoring checklist for a draft
 
 A model or a person can run this on any script. Score each item 0, 1 or 2. **Any "fail" must be fixed before the storyboard, whatever the total.**
 
 | # | Check | 2 points | 0 points | Fail condition |
 | --- | --- | --- | --- | --- |
 | 1 | **Hook clarity** | A stranger knows the topic and the strange thing after line 1 alone. | Line 1 needs line 2 to make sense. | Line 1 is a greeting, a channel name, "did you know", or "in this video". |
-| 2 | **Hook speed** | Line 1 is 14 words or fewer and the voice starts in the first half second. | Line 1 is over 20 words. | Any intro, logo or title card before the first line. |
-| 3 | **First frame** | The first frame shows the strange thing with no words needed. | The first frame is a plain background or a face doing nothing. | The first frame is text only (unless the style is kinetic type). |
+| 2 | **Hook speed** | Line 1 is 14 words or fewer and the voice starts in the first half second (shape H: the first caption is 8 words or fewer and on screen by 0.5 s). | Line 1 is over 20 words. | Any intro, logo or title card before the first line. |
+| 3 | **First frame** | The first frame shows the strange thing with no words needed. | The first frame is a plain background or a face doing nothing. | The first frame is text only (unless the style is kinetic type). In shape H, a caption over a blank card. |
 | 4 | **One idea** | The whole script answers one question. | Two or three facts share the video. | More than three separate facts. It is a list, not a story. |
 | 5 | **One idea per line** | Every sentence has one job and is 18 words or fewer. | Several sentences over 18 words. | Any sentence over 25 words. |
 | 6 | **A picture on every line** | Every line has a named action, object or change. | One or two lines have "same as before". | Three or more lines with no new picture, or any stretch over 4 seconds with nothing changing. |
@@ -592,12 +656,19 @@ A model or a person can run this on any script. Score each item 0, 1 or 2. **Any
 | 12 | **Facts** | Every number, name, date and place has a source in the notes. Unconfirmed details say "the story goes" or are cut. | One detail is unsourced but harmless. | Any safety, health or money claim without a source. Any invented quote. Any real private person named. |
 | 13 | **Honest hook** | The video delivers exactly what line 1 and the title promise. | The hook is a little bigger than the payoff. | The hook states something false, or the answer is never given. |
 | 14 | **Originality** | Story, wording and characters are yours. | The structure is very close to one specific video. | Any sentence, title or character copied from another channel. Any brand character or logo. |
-| 15 | **Plain words** | A 12-year-old could follow it with the sound on once. | Two or three hard words. | Jargon in line 1. |
+| 15 | **Plain words** | A 12-year-old could follow it with the sound on once (shape H: with the sound off). | Two or three hard words. | Jargon in line 1. |
 
 **Reading the total (out of 30).**
 - 26–30: storyboard it.
 - 20–25: fix the lowest three items, then storyboard.
-- Under 20: go back to step 3 of section 10. The clash is probably weak.
+- Under 20: go back to step 3 of section 11. The clash is probably weak.
+
+**Extra checks for shape H.** Each one is a fail if missed.
+- No caption has more than 8 words or more than two lines.
+- Every caption stays on screen for at least words × 0.4 s, and at least 1.5 s.
+- Total words are about 2 × the film length in seconds (25 to 40 for 12 to 20 s).
+- Every caption sits inside the safe box in `references/voice-and-sound.md` section 7.1 and never covers the key object.
+- The film still makes sense with the sound off, and the picture moves under every caption.
 
 **The checklist run on two drafts above.**
 - "Why the pipe under your sink is bent": fails nothing, but scores 0 on item 11 (113 words, about 45 seconds, for a shape that should be 30–40). Fix: cut line 2, merge lines 3 and 4.
@@ -605,11 +676,12 @@ A model or a person can run this on any script. Score each item 0, 1 or 2. **Any
 
 ---
 
-## 12. What is not proven
+## 13. What is not proven
 
 - **No formula guarantees views.** The same channel can have a Short at 2,600 views and one at 448,000 ([PolyVid](https://polyvid.space/faceless-animated-youtube-channel), anonymous sample).
 - **The seven-beat and rule-world formulas each come from one vendor's reading of one channel.** They describe what those channels do. They do not prove why the channels grew.
 - **Hook wording is weaker than people say.** Two data sets found little or no difference between hook types ([ViralMint](https://viralmint.net/blog/viral-hooks-data-study/); [Virlo](https://virlo.ai/data/youtube-shorts-algorithm): the best type was 1.05 times, the worst 0.92 times).
 - **The "reveal at 75%" and "cut every 2.3 seconds" figures could not be traced to a source.**
 - **Length advice conflicts** between studies of small English channels and big Indian ones (section 1.1).
+- **The caption numbers for shape H are working rules, not measurements.** 2 to 3 words per second, words × 0.4 s per caption and 6 to 8 words per caption were set for this skill. No study of captioned silent fact Shorts was found.
 - **Our own reel count is one video.** It is an example of the shape, not evidence that the shape wins.

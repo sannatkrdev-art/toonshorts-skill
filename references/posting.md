@@ -73,7 +73,7 @@ Rules for the 30:
 - **Do not judge a video before 7 days.** Shorts can be found for months, but most of the first read is in the first week. (A study of 85,140 Shorts left out anything younger than 7 days for this reason: [Returbe](https://returbe.com/blog/what-youtube-shorts-get-the-most-views).)
 - **Keep a simple sheet.** One row per video: date, title, shape, hook group, length, first-frame note, and the numbers.
 - **After each ten, find your median** (the middle value, not the average). Write it at the top of the sheet.
-- **Expect small numbers.** The middle Short from a channel under 10,000 subscribers got 1,700 views in the study of 85,140 Shorts, and 4.8% passed 100,000 ([Returbe](https://returbe.com/blog/what-youtube-shorts-get-the-most-views)). In another sample, the middle Short from a channel under 1,000 subscribers got 1,312 views ([Virlo](https://virlo.ai/data/youtube-shorts-algorithm)).
+- **Expect small numbers.** The middle Short from a channel with 1,000 to 10,000 subscribers got 1,700 views in the study of 85,140 Shorts, and 4.8% passed 100,000 ([Returbe](https://returbe.com/blog/what-youtube-shorts-get-the-most-views), 6 Nov 2026). Channels under 1,000 subscribers were not in that study. In another sample, the middle Short from a channel under 1,000 subscribers got 1,312 views ([Virlo](https://virlo.ai/data/youtube-shorts-algorithm)).
 
 ---
 
@@ -263,7 +263,7 @@ Three videos a week gives about 12 to 13 videos in 30 days. That is the first ex
 
 **Week 1 (videos 1–3)**
 - [ ] Three films, three different story shapes.
-- [ ] Each script scored with the checklist in `references/story-formula.md` section 11.
+- [ ] Each script scored with the checklist in `references/story-formula.md` section 12.
 - [ ] Every fact checked with two sources. Source in the description.
 - [ ] Uploaded as a clean file to both platforms, with platform-specific text.
 - [ ] Audience and AI-use settings checked on YouTube.
