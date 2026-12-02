@@ -57,6 +57,13 @@ export function label(text, size = 26) {
   return `,drawtext=fontfile='${FONT}':text='${t}':x=10:y=10:fontsize=${size}:fontcolor=0xfffaf0:box=1:boxcolor=0x1d2440@0.75:boxborderw=6`;
 }
 
+// ffmpeg filter (with a trailing comma) that draws the Shorts/Reels safe area on a full-size 1080x1920 frame:
+// green box = action and captions go inside (x 90-990, y 450-1450); red bands = hidden by app UI.
+export function guidesFilter() {
+  return 'drawbox=x=0:y=0:w=iw:h=250:color=red@0.22:t=fill,drawbox=x=0:y=1480:w=iw:h=ih-1480:color=red@0.22:t=fill,' +
+    'drawbox=x=90:y=450:w=900:h=1000:color=0x00ff66@0.7:t=5,';
+}
+
 export async function launch() {
   const exe = findChrome();
   if (!exe) fail('Chrome or Chromium not found. Install Google Chrome or Chromium, or set CHROME=/path/to/chrome');

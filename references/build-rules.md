@@ -42,8 +42,9 @@ So the picture at time `t` must depend on `t` only.
   then read the table at time t.
 - Do not depend on the order of random calls across the whole film. One global seed counter means that
   adding one stroke changes every later stroke. Give each key shape its own seed.
-- Test it: take the same frame twice in a row and in a different order (`tools/shoot.js` with times
-  `5,1,5`). The two frames at t=5 must be the same.
+- Test it: `node tools/determinism.js film.html` (or `... film.html 2.5,7`). For each time it draws the
+  frame after other frames, again after jumping around, and on a brand-new page, and says whether the three
+  are pixel-identical. Run it once the scene works and again after any change to random or cached parts.
 
 ## 3. Safe area for Shorts and Reels
 
@@ -109,19 +110,24 @@ A NaN in a shader shows as black or white pixels, often only in some frames. Gua
 Do this before showing a frame to the user, and again on the final film. The one question:
 **would a stranger on a phone understand this frame and name the style in one second?**
 
-1. Contact sheets of the same frames at two sizes:
+1. Contact sheets of the same frames:
    - while building: `node tools/shoot.js film.html out/review.jpg auto` writes
-     `out/review_360.jpg` (8 frames, 360 px cells = feed size) and `out/review_full.jpg` (full-size cells).
+     `out/review_360.jpg` (8 frames, 360 px cells = feed size), `out/review_full.jpg` (full-size cells) and
+     `out/review_safe.jpg` (360 px cells with the safe area drawn on every cell). Add `--guides` to any
+     other `shoot.js` sheet to draw the safe area on it.
    - on the final mp4: `python3 <skill>/scripts/review.py out/film.mp4` writes `.sheet360.jpg`,
-     `.sheetfull.jpg` and `.safe.jpg`.
+     `.sheetfull.jpg` and `.safe.jpg` (safe area on every cell).
 2. Look at both sheets (open the jpg files). At 360 px: is the character readable? Is the story clear
    with no words? Is any frame empty, dark, broken or clipped? At full size: seams, holes, sharp edges in
    soft styles, NaN patches, text that reads as a real word or brand by accident.
-3. Check the safe area on the first frame (`.safe.jpg`).
+3. Check the safe area on every cell of `out/review_safe.jpg` BEFORE the full render: every caption and
+   every key action is inside the green box (x 90-990, y 450-1450), and nothing anyone must read sits in
+   the red bands. Fixing a caption position after a 10-minute render wastes the render.
 4. Check the style guide's own checklist (`references/styles/<slug>.md`).
 5. Fix and look again. Weak parts are fixed, hidden by framing, or cut. Never excused.
 6. Machine checks: `review.py` checks frame count (= seconds x 30), duration, 1080x1920, H.264 yuv420p,
-   loudness about -14 LUFS with true peak under -1 dB, dark frames and single-frame brightness jumps.
+   loudness about -14 LUFS, true peak (above -1 dBTP is a FIX; `render.js` aims at -1.5 dBTP or lower),
+   dark frames and single-frame brightness jumps.
    A deliberate flash is allowed with `--allow <time>`.
 7. Tell the user honestly what is still weak (2-3 things), and that the code-made sound needs their ears.
 
@@ -134,4 +140,11 @@ Do this before showing a frame to the user, and again on the final film. The one
   full render.
 - Commit the project with git before a long render, so the film can be rebuilt exactly.
 - `render.js` is restart-safe: run the same command again after a crash and it carries on.
+- Old frames are never mixed with new ones. `render.js` keeps a stamp (a hash of `film.html`, every file
+  in `src/`, `window.DUR` and `FILM_QUERY`) beside the frames in `out/frames/<name>/`. If the code changed
+  since those frames were drawn, it deletes them and says so. The render range is not in the stamp on
+  purpose: a 1 s test and the full render with the same code share their frames. Code the page loads from
+  outside `src/` (rare) is not in the stamp; delete `out/frames/<name>/` by hand after changing it.
+- The sound is cut or padded with silence to exactly the picture length, set to -14 LUFS, and limited so
+  the true peak measured after the AAC encode is -1.5 dBTP or lower.
 - After the render, run `scripts/review.py` and look at the sheets.

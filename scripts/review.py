@@ -4,14 +4,14 @@
   review.py <film.mp4> [--seconds 10] [--fps 30] [--size 1080x1920] [--frames 8] [--allow 5.0,6.2]
 
 Checks: picture size, frame rate, frame count against duration (and against --seconds/--fps),
-H.264 + yuv420p, audio present and near -14 LUFS with true peak under -1 dB, dark frames, and
+H.264 + yuv420p, audio present and near -14 LUFS (true peak above -1 dBTP is a FIX), dark frames, and
 single-frame brightness jumps (a frame brighter or darker than both neighbours: a glitch, a missing
 light, a NaN black patch). A cut between shots changes brightness for good, so it is not flagged.
 Writes two contact sheets of the same evenly spaced frames (the first frame, which is the thumbnail,
 and the last frame, the held end pose, are always in):
   <name>.sheet360.jpg   cells 360 px wide = feed/thumbnail size. Can a stranger read the character here?
   <name>.sheetfull.jpg  full-size cells, for detail (broken shapes, seams, NaN patches, clipped edges).
-Also <name>.safe.jpg (the first frame with the safe area drawn on) and <name>.jumps.jpg (the frames
+Also <name>.safe.jpg (the same frames at 360 px with the safe area drawn on every cell) and <name>.jumps.jpg (the frames
 around each brightness jump, if any). The checks find broken files; only looking finds a bad film.
 """
 import argparse
@@ -102,7 +102,9 @@ def main():
         if I is None or abs(I + 14) > 1.5:
             warn.append(f"loudness {I} LUFS is not near -14")
         if P is not None and P > -1.0:
-            warn.append(f"true peak {P} dBFS is above -1")
+            bad.append(f"true peak {P} dBTP is above -1 (re-render with tools/render.js, which limits to -1.5 dBTP)")
+        elif P is not None and P > -1.5:
+            warn.append(f"true peak {P} dBTP is above the -1.5 target")
 
     # --- brightness per frame
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", v, "-an", "-vf",
@@ -142,16 +144,19 @@ def main():
                  f"select='{sel}',scale={w}:-2{lab},tile={a.cols}x{rows}:padding=4:color=0x101018",
                  "-frames:v", "1", "-q:v", "3", out])
         print(f"sheet     {out}" if not r.returncode else f"sheet     FAILED: {r.stderr[-300:]}")
-    # --- safe area on the first frame (the thumbnail): action inside the box, nothing to read in the red bands
+    # --- safe area on every cell: action and captions inside the green box, nothing to read in the red bands
     sx, sy = W / 1080.0, H / 1920.0
     safe = base + ".safe.jpg"
-    box = (f"drawbox=x={int(90*sx)}:y={int(450*sy)}:w={int(900*sx)}:h={int(1000*sy)}:color=lime@0.9:t=6,"
-           f"drawbox=x=0:y=0:w=iw:h={int(250*sy)}:color=red@0.3:t=fill,"
-           f"drawbox=x=0:y={int(1480*sy)}:w=iw:h=ih-{int(1480*sy)}:color=red@0.3:t=fill")
-    r = run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", v, "-vf", f"select='eq(n\\,0)',{box},scale=540:-2",
+    box = (f"drawbox=x=0:y=0:w=iw:h={int(250*sy)}:color=red@0.22:t=fill,"
+           f"drawbox=x=0:y={int(1480*sy)}:w=iw:h=ih-{int(1480*sy)}:color=red@0.22:t=fill,"
+           f"drawbox=x={int(90*sx)}:y={int(450*sy)}:w={int(900*sx)}:h={int(1000*sy)}:color=0x00ff66@0.7:t={max(2, int(5*sx))}")
+    lab = (f",drawtext=fontfile='{F}':text='%{{pts\\:hms}}':x=10:y=10:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.6"
+           if F else "")
+    r = run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", v, "-vf",
+             f"select='{sel}',{box},scale=360:-2{lab},tile={a.cols}x{rows}:padding=4:color=0x101018",
              "-frames:v", "1", "-q:v", "3", safe])
-    print(f"safe      {safe} (green box = safe area, red bands = covered by app buttons and captions)" if not r.returncode
-          else f"safe      FAILED: {r.stderr[-300:]}")
+    print(f"safe      {safe} (green box = action and captions go here, red bands = hidden by app buttons and captions)"
+          if not r.returncode else f"safe      FAILED: {r.stderr[-300:]}")
     if check:
         js = base + ".jumps.jpg"
         sel = "+".join(f"between(n\\,{i - 1}\\,{i + 1})" for i in check[:6])

@@ -8,12 +8,15 @@
 //  --from S --to S  render only that part of the film (seconds), e.g. --to 1 for a 1 s test
 //  --step N         render only every Nth frame and hold it (a quick animatic for timing)
 //  --keep           keep the PNG frames after a good encode (default: delete them)
-// Encode: H.264, crf 15, yuv420p, faststart. Optional audio is AAC 192k, loudness-normalised to -14 LUFS
-// with a limiter at about -1.5 dBFS. After the encode it scans every frame's brightness and warns about
+// Frames from an older version of the code are deleted first (a stamp of film.html + src/ + DUR is kept
+// beside the frames), so a resumed render never mixes old and new frames.
+// Encode: H.264, crf 15, yuv420p, faststart. Optional audio is AAC 192k, cut or padded to exactly the
+// picture length, -14 LUFS, true peak at or below -1.5 dBTP measured after the AAC encode. After the encode it scans every frame's brightness and warns about
 // dark frames and single-frame jumps (glitches). Run ONE render at a time on a machine.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { launch, openFilm, ff, fail, mkdirp, ROOT, FFPROBE, FPS } from './lib.js';
 
 const RESTART_EVERY = 150;
@@ -64,6 +67,14 @@ async function renderFrames(pageFile, dir, opt) {
   const last = Math.min(total, opt.to != null ? Math.round(opt.to * FPS) : total);   // exclusive
   if (last <= first) fail(`nothing to render: --from ${opt.from} --to ${opt.to} (film is ${dur} s)`);
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.tmp.png')) fs.rmSync(path.join(dir, f));
+  const stamp = codeStamp(pageFile, dur), stampFile = path.join(dir, 'stamp.txt');
+  const oldStamp = fs.existsSync(stampFile) ? fs.readFileSync(stampFile, 'utf8').trim() : null;
+  const pngs = fs.readdirSync(dir).filter((f) => /^\d{5}\.png$/.test(f));
+  if (pngs.length && oldStamp !== stamp) {
+    for (const f of pngs) fs.rmSync(path.join(dir, f));
+    console.log(`the film code changed since the last render: deleted ${pngs.length} old frame(s) in out/frames/${path.basename(dir)}/`);
+  } else if (pngs.length) console.log(`code unchanged: reusing frames already on disk`);
+  fs.writeFileSync(stampFile, stamp + '\n');
   const want = [];
   for (let i = first; i < last; i += opt.step) want.push(i);
   console.log(`DUR=${dur}s -> ${total} frames at ${FPS} fps; rendering ${want.length} (frames ${first}-${last - 1}${opt.step > 1 ? `, every ${opt.step}th` : ''}) into ${path.relative(process.cwd(), dir) || dir}/`);
@@ -99,24 +110,35 @@ async function renderFrames(pageFile, dir, opt) {
   return { dur, total, first, last, want };
 }
 
-function measure(wav, filter) {
-  const r = ff(['-nostats', '-i', wav, '-af', (filter ? filter + ',' : '') + 'ebur128=peak=true', '-f', 'null', '-']);
+function measure(file, filter) {
+  const r = ff(['-nostats', '-i', file, '-vn', '-af', (filter ? filter + ',' : '') + 'ebur128=peak=true', '-f', 'null', '-']);
   const s = r.stderr.slice(r.stderr.lastIndexOf('Summary:'));
   return { I: +(s.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1], TP: +(s.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1] };
 }
 
-// -14 LUFS: gain found by measuring and correcting, then a 4x-oversampled limiter so peaks stay safe.
-function loudnessFilter(wav, trim) {
-  const m0 = measure(wav, trim);
-  console.log(`audio in: ${m0.I} LUFS integrated, true peak ${m0.TP} dBFS`);
-  let g = -14 - m0.I, f = '';
-  for (let k = 0; k < 4; k++) {
-    f = (trim ? trim + ',' : '') + `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=50:level=false,aresample=48000`;
-    const m = measure(wav, f);
-    if (!Number.isFinite(m.I) || Math.abs(m.I + 14) < 0.15) break;
-    g += -14 - m.I;
+// Sound for the mp4: the part of the wav that matches the rendered frames, padded with silence or cut so it
+// is exactly as long as the picture, set to -14 LUFS, and limited so the true peak AFTER the AAC encode is at
+// or below -1.5 dBTP. AAC adds a little overshoot, so the encoded file is measured and the gain and limiter
+// are corrected until both targets are met (usually 1-3 rounds).
+const TARGET_I = -14, MAX_TP = -1.5;
+function encodeAudio(wav, startSec, durSec, m4a) {
+  const base = `atrim=start=${startSec.toFixed(4)},asetpts=PTS-STARTPTS,apad,atrim=end=${durSec.toFixed(4)},asetpts=PTS-STARTPTS`;
+  const m0 = measure(wav, base);
+  console.log(`audio in: ${m0.I} LUFS integrated, true peak ${m0.TP} dBFS (this part, ${durSec.toFixed(2)} s)`);
+  let g = Number.isFinite(m0.I) ? TARGET_I - m0.I : 0, limDb = -2.0, m = null;
+  for (let k = 1; k <= 6; k++) {
+    const lim = Math.pow(10, limDb / 20).toFixed(4);
+    const f = `${base},volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${lim}:attack=1:release=50:level=false,aresample=48000`;
+    ff(['-i', wav, '-vn', '-af', f, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', durSec.toFixed(4), m4a]);
+    m = measure(m4a);
+    if (!Number.isFinite(m.I)) { console.warn('WARNING: the sound is silent in this part'); break; }
+    const okI = Math.abs(m.I - TARGET_I) <= 0.5, okTP = m.TP <= MAX_TP;
+    if (okI && okTP) break;
+    if (k === 6) { console.warn(`WARNING: audio ended at ${m.I} LUFS, true peak ${m.TP} dBTP after 6 rounds`); break; }
+    if (!okTP) limDb -= (m.TP - MAX_TP) + 0.2;          // pull the limiter down by the overshoot
+    g += TARGET_I - m.I;                                // and correct the loudness
   }
-  return f;
+  return m;
 }
 
 // Frames are linked into a plain numbered sequence (held frames repeat for --step), then encoded.
@@ -129,19 +151,37 @@ function encode(dir, want, last, out, wav, startSec) {
     const next = k + 1 < want.length ? want[k + 1] : last;
     for (let j = i; j < next; j++) fs.symlinkSync(path.join(dir, frameName(i)), path.join(seq, frameName(n++)));
   });
-  const args = ['-framerate', String(FPS), '-i', path.join(seq, '%05d.png')];
-  if (wav) args.push('-i', wav);
-  args.push('-map', '0:v:0');
-  if (wav) {
-    // a part render (--from/--to) uses only that part of the sound, so the loudness is set on what is heard
-    const endSec = startSec + n / FPS;
-    const trim = `atrim=start=${startSec.toFixed(4)}:end=${endSec.toFixed(4)},asetpts=PTS-STARTPTS`;
-    args.push('-map', '1:a:0', '-af', loudnessFilter(wav, trim), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');
-  }
-  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS),
-    '-movflags', '+faststart', '-frames:v', String(n), '-t', (n / FPS).toFixed(4), out);
-  ff(args);
+  const durSec = n / FPS;
+  const vid = wav ? path.join(dir, 'video.mp4') : out;
+  ff(['-framerate', String(FPS), '-i', path.join(seq, '%05d.png'), '-map', '0:v:0',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+    '-movflags', '+faststart', '-frames:v', String(n), vid]);
   fs.rmSync(seq, { recursive: true, force: true });
+  if (!wav) return null;
+  const m4a = path.join(dir, 'audio.m4a');
+  const m = encodeAudio(wav, startSec, durSec, m4a);
+  ff(['-i', vid, '-i', m4a, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-movflags', '+faststart', '-t', durSec.toFixed(4), out]);
+  fs.rmSync(vid, { force: true }); fs.rmSync(m4a, { force: true });
+  return m;
+}
+
+// A stamp of everything that decides how a frame looks: film.html, every file under src/, window.DUR and
+// FILM_QUERY. Frames left from an older version of the code are deleted, never mixed with new ones.
+function codeStamp(pageFile, dur) {
+  const h = crypto.createHash('sha256');
+  const root = path.dirname(path.resolve(pageFile));
+  const add = (f) => { h.update(path.relative(root, f)); h.update(fs.readFileSync(f)); };
+  add(path.resolve(pageFile));
+  const walk = (d) => {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f); else if (e.isFile()) add(f);
+    }
+  };
+  walk(path.join(root, 'src'));
+  h.update(`DUR=${dur};FPS=${FPS};Q=${process.env.FILM_QUERY || ''}`);
+  return h.digest('hex').slice(0, 16);
 }
 
 function probe(out) {
@@ -192,17 +232,17 @@ async function main() {
   if (missing.length) fail(`missing frames: ${missing.slice(0, 20).join(', ')}`);
 
   console.log('encoding ' + out + ' ...');
-  encode(dir, want, last, out, wav, first / FPS);
+  const am = encode(dir, want, last, out, wav, first / FPS);
   const info = probe(out);
   const v = info.streams.find((s) => s.codec_type === 'video');
   const a = info.streams.find((s) => s.codec_type === 'audio');
   if (!v) fail('encode produced no video stream');
   if (wav && !a) fail('encode produced no audio stream');
   console.log(`wrote ${out}: ${fs.statSync(out).size} bytes, ${(+info.format.duration).toFixed(3)} s, video ${v.codec_name} ${v.width}x${v.height} ${v.nb_frames} frames` +
-    (a ? `, audio ${a.codec_name}` : ', no audio') + (first > 0 || last < total ? ` (part: ${(first / FPS).toFixed(2)}-${(last / FPS).toFixed(2)} s)` : ''));
-  if (wav) {
+    (a ? `, audio ${a.codec_name} ${(+a.duration).toFixed(3)} s` : ', no audio') + (first > 0 || last < total ? ` (part: ${(first / FPS).toFixed(2)}-${(last / FPS).toFixed(2)} s)` : ''));
+  if (wav && am) {
     const m = measure(out);
-    console.log(`audio out (in the mp4): ${m.I} LUFS integrated, true peak ${m.TP} dBFS`);
+    console.log(`audio out (in the mp4): ${m.I} LUFS integrated, true peak ${m.TP} dBTP (targets: -14 LUFS, at or below -1.5 dBTP)`);
   }
   if (opt.step === 1) {
     const scanned = brightnessCheck(out, first);

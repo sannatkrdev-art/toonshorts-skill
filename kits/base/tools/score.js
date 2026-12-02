@@ -19,7 +19,9 @@
 //     {"type": "chime",  "at": 8.5, "level": 0.3, "note": "E6"},
 //     {"type": "riser",  "from": 5.5, "to": 6.5, "level": 0.3},
 //     {"type": "click",  "at": 7.0, "level": 0.2, "pitch": 2500},
-//     {"type": "slide",  "at": 6.0, "len": 0.8, "from_note": "C6", "to_note": "C5", "level": 0.25}
+//     {"type": "slide",  "at": 6.0, "len": 0.8, "from_note": "C6", "to_note": "C5", "level": 0.25},
+//     {"type": "rustle", "at": 1.2, "len": 0.5, "level": 0.25},   (paper being moved or crumpled)
+//     {"type": "rip",    "at": 2.0, "len": 0.35, "level": 0.3}    (tape or paper torn off)
 //   ] }
 // Every cue may also have "pan" (-1 left .. 1 right). Times are seconds. Keep the cue times in one place
 // shared with the picture (for example read them from your src/timeline.js and write the JSON from a script)
@@ -185,7 +187,31 @@ export function makeScore(spec) {
         }
         break;
       }
-      default: throw new Error('unknown cue type: ' + c.type);
+      case 'rustle': {                                   // paper: crackly high noise in many small grains
+        const len = c.len ?? 0.5, i0 = at(c.at ?? 0);
+        let hp = 0, prev = 0, grain = 0;
+        for (let j = 0; j < SR * len; j++) {
+          const x = j / (SR * len);
+          if (j % 240 === 0) grain = Math.pow(Math.abs(rnd()), 3) * 1.6;      // a new crinkle every 5 ms
+          const n = rnd(); hp = 0.75 * (hp + n - prev); prev = n;            // high-pass: bright paper hiss
+          const shape = Math.sin(Math.PI * x) * (0.4 + grain);
+          put(i0 + j, hp * shape * 0.6 * lv, pan + 0.3 * Math.sin(x * 9));
+        }
+        break;
+      }
+      case 'rip': {                                      // tape or paper tear: fast clicks that speed up, plus a hiss
+        const len = c.len ?? 0.35, i0 = at(c.at ?? 0);
+        let lp = 0, next = 0;
+        for (let j = 0; j < SR * len; j++) {
+          const x = j / (SR * len);
+          lp += 0.5 * (rnd() - lp);
+          let v = lp * 0.5 * Math.sin(Math.PI * Math.min(1, x * 1.2));
+          if (j >= next) { v += rnd() * 1.4; next = j + Math.floor(SR * (0.012 - 0.009 * x) * (0.6 + 0.4 * Math.abs(rnd()))); }
+          put(i0 + j, v * lv * (1 - 0.6 * x), pan);
+        }
+        break;
+      }
+      default: throw new Error('unknown cue type: ' + c.type + ' (known: bed pad tune steps whoosh thud pop boing chime riser click slide rustle rip)');
     }
   }
   return { L, R, dur, fadeIn: spec.fade_in ?? 0.2, fadeOut: spec.fade_out ?? 0.5 };
