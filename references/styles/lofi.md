@@ -73,7 +73,7 @@ list. From `film.js`: `drawWindows`, `glyph`/`neon`/`flick`, the rim-light doubl
    example's cat: at least 600 px tall in the key beat, placed around x 300-800, y 900-1450. Add a lit
    face (a window glow on one side) if it must emote; eyes as two warm glints are enough.
 5. Pose on 12 fps (`Math.floor(t * 12) / 12`) for the character; keep rain, steam and wobble at 30 fps.
-6. Sound: none in the example. A lo-fi loop (soft keys, vinyl crackle, rain) made in `score.js` fits.
+6. Sound: none in the example. Write a `cues.json` (see "Sound" below).
 
 ## Designing a new scene
 
@@ -83,6 +83,33 @@ list. From `film.js`: `drawWindows`, `glyph`/`neon`/`flick`, the rim-light doubl
 3. Light colours only from `PAL`: amber, hot, teal, magenta windows; neon cyan and magenta.
 4. Foreground: the character's perch (tank, balcony, window sill) as the darkest shape, with a rim.
 5. Keep the top 430 px as sky with stars and a cloud; the action sits in y 900-1450.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption looks like a subtitle on an old anime tape.
+- Look: a bold rounded sans in cream (`PAL.moon`) or soft yellow, with a thick dark plum outline (stroke
+  first, then fill) and a small soft shadow. A thin warm glow around it ties it to the window lights.
+- Draw it before `post(t, f)` so it gets a little bloom, grain and scan lines. If the chroma smear makes it
+  soft at 360 px, draw it after `post` instead with only its own faint glow.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450. The action sits low (y
+  900–1450), so the sky area around y 500–750 is the usual spot; keep it off the moon if the character's
+  head is in front of it.
+- In and out: fade in over 0.2–0.3 s with 2–3 frames of small sideways tape jitter (from `h2`), hold,
+  fade out. Each caption stays at least ~1.5 s (2–3 words a second).
+- Keep a caption list next to the beat times and draw it from `t` only.
+- The abstract-neon rule below is for background signs only. Captions spell the real words.
+
+## Sound
+
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `bed` rain (or city), a warm `pad`, `tune` pluck and bass for a slow
+lo-fi line, `steps` soft for the cat, a quiet `whoosh` for the plane, `chime` when the lights come on. For
+a music bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and length at
+the top; slow it to about 70–85 bpm for this style).
 
 ## What must stay true to the look
 
@@ -97,8 +124,9 @@ list. From `film.js`: `drawWindows`, `glyph`/`neon`/`flick`, the rim-light doubl
 - Per-frame cost: `post()` does many full-frame `drawImage` calls, a blur filter at quarter size and
   320 row slices; it is the main cost. Do not add more full-frame filters.
 - `ctx.filter` blur on full-size canvases is very slow; keep it on the small bloom buffer.
-- Neon must stay abstract: `glyph()` shapes can look like letters by accident. Check that no sign spells
-  a word or a brand.
+- Background neon must stay abstract: `glyph()` shapes can look like letters by accident. Check that no
+  sign spells a word or a brand. This is about background signs only; captions are fine (see "Captions in
+  this style").
 - Silhouettes read only against lighter areas. Put the character's head in front of the moon or a lit
   window, not against dark buildings.
 - Too much VHS hurts: the tape wobble and noise belong in the bottom band (y > 1800), where app UI

@@ -69,6 +69,33 @@ eraser | 7.8 flies | ~9.6 gone, feathers drift.
 7. Palette: graphite only (`GRAPHITE`), plus at most one soft colour accent (the example uses pink cheeks and
    the pink eraser). The page is cream.
 
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is hand lettering in graphite on the page.
+- Best look: draw each letter as a few `stroke()` calls (simple capital letters from straight lines and
+  `spline` curves, `w` 5–6, fixed `seed` per letter), so the words wobble, taper and boil like the drawing.
+- Quicker look: a bold system handwriting-like font (list fallbacks, test on the render machine), filled
+  in graphite on the graphite layer `g` before a `flush()`, so the paper tooth bites through it. Add boil
+  by moving each word 1–2 px and turning it ±0.5° with a seed from `BOIL`. Underline the key word with one
+  `stroke()`.
+- Size and place: 64–80 px letters, at most two lines, inside x 90–990, y 450–1450, dark graphite (`a`
+  near 1) on cream for high contrast. Use the ruled lines as a guide; keep words off the character.
+- In and out on 2s: write the caption in letter by letter over 0.3–0.6 s using `tq`, hold it, then rub it
+  out with `SPR_ERASE` stamps. Each caption stays at least ~1.5 s (2–3 words a second). Keep a caption
+  list next to the beat times in `film.js` and draw it from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+The example's `score.js` makes `score.wav` with its own synth code (room tone, rustles, rubbing strokes,
+chirps). Its times are written at the top of the file and match the beat times in `film.js`; change both
+together. For a new film, edit that `score.js`, or write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue types: `bed` (room,
+wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`,
+`thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits here: `bed` room,
+`rustle` as each caption is written, `click` for small ticks, `tune` pluck, `whoosh` for a fly-off,
+`chime` at the end.
+
 ## What must stay true
 1. Every line is `stroke()`: tapered, wobbly, with the faint second pass — no plain `ctx.stroke`.
 2. Shading is `hatch()`, never fills or gradients on drawn things.

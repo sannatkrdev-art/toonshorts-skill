@@ -20,6 +20,10 @@ Render it in place (from this folder):
 - one frame: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - film: `node tools/render.js film.html out/collage.mp4` (no sound of its own; it was cut into a longer video)
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: rustle, rip, pop, click, tune marimba. For a
+code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - No character and no story beyond the fly-through; the hand grab at the end is the only gag.
 - The bottom ~20% is a flat kraft strip; fine for app UI, but it adds nothing.

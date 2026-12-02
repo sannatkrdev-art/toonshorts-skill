@@ -63,6 +63,32 @@ No "on 2s"; all at 30 fps. Gear angle `P.A` uses `rampInt` so gears speed up but
 8. Palette: background `#03060d`–`#081629`; outer shell amber; inner parts cyan/green/blue; one red/pink accent
    for alarms. Nothing else.
 
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is a scanner readout.
+- Look: a bold monospace or bold sans in `COL.cyan` or `COL.white`, with a soft glow (draw it once on a
+  blurred or `'lighter'` pass, then sharp on top, like `gline` does for lines). Frame it with thin corner
+  brackets like `drawReticle` and an optional small label line (`SCAN 02`) in the same colours.
+- Draw on the final canvas `X` after `BANDMASK`, bloom and grain, so the words stay sharp and are not
+  dimmed. The dark background already gives high contrast.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450. Keep it away from the inset
+  and the subject's head; above the subject (y 450–650) or below it is usual.
+- In and out: type the line on at about 20–25 characters a second, or let the scan bar reveal it as it
+  passes (`scanWorldX`). Exit with a 2–3 frame flicker off. Each caption stays at least ~1.5 s
+  (2–3 words a second).
+- Put caption times in the `T` object with the other beats and draw them from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+The example's `score.js` makes `score.wav` with its own synth code (hum, purr, whine, beeps, clunks).
+Its times are written at the top of the file and match `T` in `src/cat.js`; change both together. For a
+new film, edit that `score.js`, or write a `cues.json` and run `node tools/score.js cues.json out/score.wav`.
+`tools/score.js` knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck,
+marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`,
+`click`, `slide`, `rustle`, `rip`. Good fits here: `bed` hum, `riser` under the scan sweep, `click` for
+typed caption letters and gear ticks, `tune` bell for short beeps, `boing` for a spring, `chime` at the end.
+
 ## What must stay true
 1. `shell()` volumes: faint core, bright rim, hot thin outline, all additive.
 2. Inner parts hidden until the scan bar passes (`M` layer + `destination-in` gradient mask).

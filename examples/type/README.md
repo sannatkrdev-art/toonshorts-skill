@@ -19,6 +19,10 @@ Render in place (from this folder; no sound of its own):
 - One still: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - Full segment: `node tools/render.js film.html out/type.mp4`
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: thud on every slam, whoosh, pop, riser, tune bass.
+For a code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - The look depends on the system font; on another machine the words can look different.
 - Around 2.7–3.0 s FLY, GO and the small trail words overlap and read as clutter at 360 px.

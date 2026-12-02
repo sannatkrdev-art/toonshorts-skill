@@ -68,7 +68,35 @@ follow it | wake rings spread on the water | prompt finishes typing `./fly --pap
   (each beat types a new command, the scene answers).
 - Beats: 0–2 scene + first command | 2–6 a second command changes the scene (rain, night, a new object) |
   6–8.5 surprise (the hero breaks the grid, characters scatter, colours invert) | 8.5–end calm loop.
-- Add a `score.js` (bleeps, key clicks, a soft synth bed) copied from a 10 s example.
+- Add sound with a `cues.json` (see "Sound" below).
+
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is a typed terminal line.
+- The example prompt row (`PROMPT` + `CMD`) sits near the bottom, below y 1450, so it is only dressing.
+  Put captions in a second, bigger text grid inside the scene: about 40 x 72 px cells with a bold
+  64 px monospace (same font list as `FONT`), so a line holds about 22 characters and two lines hold
+  6–8 words.
+- Clear the scene cells behind the caption (a dark box, like the halo darkening around the plane), then
+  type `> ` and the words in the prompt green or white. Draw into `txt` before the compose block, so the
+  glow, scan lines and vignette apply.
+- Size and place: letters at least 64 px tall, at most two lines, inside x 90–990, y 450–1450, bright on
+  dark for high contrast. Keep it off the hero object.
+- In and out: type at 15–25 characters a second with a blinking cursor, like `CMD`, hold, then clear the
+  box on the next command. Each caption stays at least ~1.5 s after it is fully typed (2–3 words a
+  second). Work out the typed length from `t` only, as the example does for `CMD`.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `click` for each typed key, `bed` hum for the machine, `tune` bell with
+short high notes as bleeps, a soft `pad`, `riser` into the surprise, `chime` when a command finishes. For a
+music bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and length at
+the top).
 
 ## What must stay true
 1. Every pixel of the picture is a monospace character on the cell grid (`put`), nothing drawn freely.

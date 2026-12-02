@@ -66,9 +66,36 @@ re-jitters 12 times a second (`Math.floor(t * 12)` as seed) — that is the only
 6. Beats: plan 4–5 shots like the example. Use a `panel` for the reaction face and one for the "button press".
    Big moment = `burst` + `rays` + `speedLines` + a white flash (`C.fillRect` with falling alpha) + camera shake.
 7. Sound words: `LET` only has B, E, P, X (X is drawn as "!"). For a new word, add letter paths to `LET`
-   (each in a 100 px high box) and their widths in `adv` inside `word`. Do not use a font.
+   (each in a 100 px high box) and their widths in `adv` inside `word`. Sound words are drawn letters, not
+   a font. Captions are a different thing and may use a font (see "Captions in this style").
 8. Palette: 6–8 loud flat colours from `PAL` (red, yellow, cyan, pink, orange, green, navy) on cream paper.
    No gradients. Shade with dots of a darker colour, never with black alpha.
+
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. In
+this style a caption is a comic caption box or a speech balloon.
+- Box: a tilted rectangle from `rr(...)` drawn with `G.shape(path, PAL.yellow, w, true)` (cream or white also
+  work), so it gets the thick ink line, the heavy lower-right edge and the colour offset from `present`.
+  A balloon: `G.cloud(...)` or `smoothP` plus a small tail pointing at the speaker.
+- Letters: a bold system sans in capitals, filled in `INK` on the ink plate `K` inside `G.at(...)`, so the
+  mis-print and `PAPER` grain touch the words like everything else. For one short shout word, `word()` with
+  new `LET` paths is still the best look.
+- Size and place: 64–80 px capitals, at most two lines, inside x 90–990, y 450–1450, black on yellow or
+  white for high contrast. Put the box above or below the face, never over it.
+- In and out: the box slams in on a beat (`eBack` scale from about 1.4 to 1, 2–3 frames of shake, optional
+  small `rays` behind it), holds, then snaps off on a cut. Each caption stays at least ~1.5 s (6–8 words
+  read at 2–3 words a second). Keep a list `CAPS = [{ from, to, text }]` and draw it from `t` only.
+- Any rule about avoiding readable text applies only to background signs and texture; it never means
+  "no captions".
+
+## Sound
+The example's `score.js` makes `score.wav` with its own synth code (honks, horn, boom, tings). Its times
+are written at the top of the file and match the beat times in `film.js`; change both together. For a new
+film, edit that `score.js`, or write a `cues.json` and run `node tools/score.js cues.json out/score.wav`.
+`tools/score.js` knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck,
+marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`,
+`click`, `slide`, `rustle`, `rip`. Good fits here: `bed` city under the street, `riser` into the big beat,
+`thud` + `whoosh` on it, `pop` on each caption slam, `boing` for a comic take, `tune` bass for the end.
 
 ## What must stay true
 1. Two plates: colour fills on `C`, black ink on `K`, composited by `present` with the colour offset (mis-print).

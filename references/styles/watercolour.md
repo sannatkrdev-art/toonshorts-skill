@@ -76,7 +76,7 @@ the sliced reflection loop.
    500-600 px tall for the key beats. Animate by swapping 2-4 painted pose sprites, plus small
    transforms (bob, tilt). Painting a full character with `wash` every frame is too slow.
 5. Keep a camera mostly still. If you need movement, paint the background wider and drift it slowly.
-6. Sound: none in the example. Make a `score.js` with a soft pad, water and birds.
+6. Sound: none in the example. Write a `cues.json` (see "Sound" below).
 
 ## Designing a new scene
 
@@ -85,6 +85,35 @@ the sliced reflection loop.
 2. Use 2-3 pigments per area, charge one into another (`charge`), always `edge` on mid and near shapes.
 3. Ink only some edges, with `skip` so lines break. Never outline everything.
 4. Keep a big quiet sky in the top 430 px and the darkest, richest shapes at the sides and bottom.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is lettering in ink on a pale painted band.
+- Band: paint a soft pale `wash` strip (low `op`, big `blur`, light `edge`) once at load as a sprite, one
+  per caption, or lift the area with `lift()` so the paper shows through.
+- Letters: a bold serif or a plain bold sans from the system, filled in a dark pigment (deep indigo or
+  sepia) with `multiply`, drawn once soft (1–2 px blur, low alpha) and once sharp on top, so the edge looks
+  like ink on damp paper. Bake the letters into the band sprite at load; `wash` is too slow per frame.
+- Draw the sprite before `PAPER` is multiplied, so the paper grain shows through the words.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450, dark on pale for high
+  contrast. The calm sky just under y 450 or a quiet water area are good spots; keep off the hero.
+- In and out: smooth, like the rest. Reveal through a soft noisy mask that spreads left to right over
+  0.4–0.6 s (the `buildMask` idea at small size), then fade out. Each caption stays at least ~1.5 s
+  (2–3 words a second). Keep a caption list next to the beats and draw it from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `bed` wind or rain, a soft `pad`, `tune` bell with a few slow notes,
+`chime` as a caption appears, a quiet `whoosh` for a passing bird or plane, `riser` under the colour
+change. For a music bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune
+and length at the top; slow it down for this style).
 
 ## What must stay true to the look
 

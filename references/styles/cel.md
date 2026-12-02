@@ -72,7 +72,7 @@ Randomness: `rng(seed)` in the painted world, `h2` for speed lines and petals. N
 4. Add new face states to `eye()` and `mouth()` rather than morphing; anime acting is pose-to-pose.
 5. For cuts (close-up of the face, wide of the city), wrap `girl()` in `X.save(); X.translate(); X.scale()`
    per shot. Repaint `CITY` only if the background really changes.
-6. Sound: none in the example; make a `score.js` with wind, a whoosh, a soft impact on the key beat.
+6. Sound: none in the example. Write a `cues.json` (see "Sound" below).
 
 ## Designing a new character
 
@@ -85,6 +85,31 @@ Randomness: `rng(seed)` in the painted world, `h2` for speed lines and petals. N
 5. Size: the girl is about 900 px from hair top to shoes (~47% of the frame). Keep the face and hands
    inside y 450-1450 in key beats; she reads at 360 px because the eyes are large and high-contrast.
 6. Wind: give every loose part (hair locks, ribbon, skirt hem) a travelling sine wave scaled by `wa`.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption looks like anime title or subtitle lettering.
+- Look: a bold sans in white or warm cream, with a thick `OUT` (plum ink) outline stroked twice, the
+  second pass shifted down-right, the same way `part` makes lines heavier on the lower right. Optional
+  flat colour band behind it in a sky or `COL` tone, with one hard `crescent` shadow step.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450, high contrast against the
+  bright sky. Put it above the head or beside the body; never over the eyes or the key hand.
+- In and out on 2s (`q15(t)`): pop in with `eBack` (scale about 1.2 → 1), add a small `star4` sparkle on
+  the landing, hold, snap off on a cut. Each caption stays at least ~1.5 s (2–3 words a second).
+- Keep a caption list next to `CATCH` and the other beat times, and draw it from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `bed` wind, a bright `pad`, `whoosh` for the flying prop, `riser` into
+the key beat, a soft `thud` on the catch, `chime` for sparkles and caption pops. For a music bed made in
+code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and length at the top).
 
 ## What must stay true to the look
 

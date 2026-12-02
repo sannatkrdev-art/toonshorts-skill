@@ -56,7 +56,8 @@ three.js with real meshes. One stud pitch = 1 unit, a plate is `PLATE = 0.4` tal
     sneeze, micro shake on each stomp. `draw()` moves the key and rim lights with the target, sets focus,
     and adds per-pose exposure flicker.
 - `src/post.js` — `makePost(renderer, W, H)`: depth-of-field (strong, `K = 60`), bloom, grade, grain.
-- `score.js` — stomps, sniffs, sneeze, clatter, clicks per brick, shrug, waddle.
+- `score.js` — code-made sound written by hand in that file (stomps, sniffs, sneeze, clatter, a click per
+  brick, shrug, waddle).
 
 ## Helpers to reuse as-is
 
@@ -85,6 +86,34 @@ part/pivot/parent pattern (dino.js); `nudge`, `restFor`, `scatterPose`, `clickTi
 
 Palette: classic toy brick colours from `COL` (bright green, yellow, red, blue, orange, white, tan).
 Two main colours plus one accent on the character. Background stays warm and soft.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time.
+- Short title (1–3 words): stud letters. Draw the word into a small canvas (about 5x7 cells per letter),
+  read the pixels, and place one 1x1 plate per filled cell with `brickGeo('box', 1, 1, 1)` and
+  `plastic(COL.yellow)` (or white or red) on a dark plate behind. Let the plates click in with a
+  `clickTime`-style schedule and `nudge` on 2s. This is many bricks; keep it to short words.
+- Full 6–8 word caption: a second 1080x1920 2D canvas stacked exactly on top of the WebGL canvas (the
+  render tools screenshot the page, so both are captured), drawn after `post` so the strong depth of field
+  cannot blur it. Style it as a brick tile sign: a rounded plate shape in a `COL` colour with a row of small
+  stud circles along the top edge, a bold rounded sans in white or dark grey, a short soft shadow.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450, high contrast, off the eye.
+- In and out on 2s: position from `TL.quant(t)` with a 1–2 px per-pose nudge; hop in with a click, hop
+  out the same way. Each caption stays at least ~1.5 s (2–3 words a second). Keep caption times in
+  `src/timeline.js`, draw them from `t` only, and write "toy bricks", never a brand.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example's `score.js` makes `score.wav` with its own synth code and reads its beat times from
+`src/timeline.js` (one click per brick from `clickTime`). For a new film, edit that `score.js`, or write a
+`cues.json` and run `node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue
+types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard,
+squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits
+here: `tune` marimba, `steps` hard for plastic feet, `click` for every brick that snaps in (and each
+caption), `thud` for a fall, `boing` for a shrug, `bed` room.
 
 ## What must stay true to the look
 

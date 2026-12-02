@@ -51,8 +51,8 @@ three.js scene with real meshes, a 4096 sun shadow map, a sky dome shader, fog, 
 - `src/post.js` — `makePost(renderer, W, H)`: CoC from depth, `uTilt` + `uBandY` + `uBandH` add extra
   screen-space blur above and below a band (the tilt-shift), bokeh gather, bloom, ACES, saturation 1.2,
   contrast, vignette, grain.
-- `score.js` — music-box bed, town bustle, truck, whoosh, purr, clink, tiny squeaks (times written in the
-  file, no shared timeline).
+- `score.js` — code-made sound written by hand in that file (music-box tune, town bustle, truck, purr,
+  clinks, tiny squeaks); times are written in the file, no shared timeline.
 
 Randomness: `rng(4242)` for the world, `rng(9001)` for actors, sin-hash for noise. All built at load.
 One subtle trick: `setTime(6.719)` is called once at load to record where the bottle drops, so later
@@ -86,6 +86,34 @@ walk cycle. From `cat.js`: `furMaterial`, `shellGeometry`, `poseLimb`. `post.js`
 
 Palette: bright, clean, saturated (grass greens, yellow fields, red/blue/orange roofs, white walls),
 warm sun `0xffe0b0`, cool sky fill. Fog fades the far hills to warm haze.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. The
+tilt-shift blurs the top and bottom of the frame, so most words in the 3D world would be soft.
+- Usual way: a second 1080x1920 2D canvas stacked exactly on top of the WebGL canvas (the render tools
+  screenshot the page, so both are captured), drawn after `post` so nothing blurs it. Style it as a toy
+  sign: a white rounded board with a coloured border from the roof palette, a bold rounded sans in dark
+  navy or red, a small soft shadow.
+- In-world way, for one short sign: a board on a post built with `canvasTex` on a rounded box, placed on
+  the focus point so it sits inside the sharp band.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450. Keep it off the hero and the
+  giant's face; the sharp band follows the hero, so a caption usually sits just above or below it.
+- In and out: smooth 30 fps like the rest. Pop in with `backOut` (scale 0.8 → 1), drop out with a short
+  `easeIn`. Each caption stays at least ~1.5 s (2–3 words a second).
+- Keep caption times with the shot times (`SHOTS`) and draw them from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example's `score.js` makes `score.wav` with its own synth code. Its times are written in the file and
+must match the beats in `film.js`; change both together. For a new film, edit that `score.js`, or write a
+`cues.json` and run `node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue
+types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard,
+squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits
+here: `bed` city, `tune` bell or marimba for a music-box feel, `steps` squeak for tiny people, `whoosh`
+for a giant shadow, `thud` for a big landing, `pop` for each caption, `chime` at the end.
 
 ## What must stay true to the look
 

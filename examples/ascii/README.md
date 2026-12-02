@@ -18,6 +18,10 @@ Render in place (from this folder; no sound of its own):
 - One still: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - Full segment: `node tools/render.js film.html out/ascii.mp4`
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: click, bed hum, tune bell, pad, chime. For a
+code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - The top band is not calm: stars, title bar, clouds and gulls sit where app UI and a label would go.
 - The plane snaps from cell to cell, so its motion looks jumpy.

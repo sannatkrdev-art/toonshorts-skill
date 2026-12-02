@@ -21,6 +21,10 @@ Render it in place (from this folder):
 - one frame: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - film: `node tools/render.js film.html out/cel.mp4` (no sound of its own; it was cut into a longer video)
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: bed wind, pad, whoosh, riser, thud, chime. For a
+code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - Her lower legs and shoes sit in the bottom band (around y 1800) that app buttons cover.
 - The character stands on the right half; the left half is sky and sun glare, so the frame is lopsided.

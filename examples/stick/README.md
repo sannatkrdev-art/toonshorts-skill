@@ -19,6 +19,10 @@ Render in place (from this folder; no sound of its own):
 - One still: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - Full segment: `node tools/render.js film.html out/stick.mp4`
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: pop, whoosh, click, boing, chime. For a code-made
+music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - The last 1.5 s is only watching; little changes on screen.
 - The room is plain; the lamp cord and shelf reach into the top band.

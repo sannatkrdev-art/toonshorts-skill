@@ -58,7 +58,33 @@ off | 3.5 ZOOM! slides in.
 - Extend `SLAMS` and the beat ring loop in `background` (`for (let b = 0; b <= 8; b++)` = 8 half-second beats).
 - Plan: hook word at 0 s (first frame must already show big words), 3–5 acts, last act holds 1.5 s and loops
   back to the first word.
-- Add a `score.js` whose hits land on `SLAMS`. The beat is the style.
+- Add sound whose hits land on `SLAMS`: a `cues.json` built from the same times (see "Sound" below). The
+  beat is the style.
+
+## Captions in this style
+In this style the words ARE the film, so a "captioned silent fact" (12–20 s, no voice) is just the piece
+itself. Each caption of about 6–8 words becomes one act.
+- Split each caption into a key word or two and the rest. The key word slams in huge
+  (`lineOf(word, 960, ...)`, `slamScale`, `spring`, `slamShake`); the rest sits as a second, smaller line
+  (`sprite` at 64–80 px or larger, white or yellow on the blue). At most two lines at once.
+- Size and place: everything to read inside x 90–990, y 450–1450. Ghost rows and confetti stay low
+  contrast so the main words have the highest contrast in the frame.
+- In and out: words slam in on `SLAMS` beats and leave by being hit, split, stretched or shoved off, as in
+  the example. Remove the old caption before the next one slams. Each caption stays readable for at least
+  ~1.5 s (6–8 words read at 2–3 words a second), so a caption usually spans 3–4 half-second beats.
+- Even with no sound, keep the beat grid: it gives the rhythm. Every act is a pure function of `t`.
+- The `GHOST` rows are background texture: keep them low contrast and make sure they never spell a
+  brand by accident. That rule never means "no captions".
+
+## Sound
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project); build it from
+`SLAMS` so hits land on the beat. `tools/score.js` knows only these cue types: `bed` (room, wind, rain,
+city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`,
+`boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits here: `thud` on every slam,
+`whoosh` for words shoved off, `pop` for small words, `riser` into the last act, `tune` bass on the beat,
+`slide` for a stretch. For a music bed made in code, reuse `<skill>/examples/music/score.js` (change tempo,
+chords, tune and length at the top; 120 bpm matches the example).
 
 ## What must stay true
 1. Very big heavy words that fill the width; per-letter sprites with hard shadows.

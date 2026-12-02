@@ -21,6 +21,10 @@ Render it in place (from this folder):
 - one frame: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - film: `node tools/render.js film.html out/watercolour.mp4` (no sound of its own; it was cut into a longer video)
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: bed wind or rain, pad, tune bell, chime, whoosh.
+For a code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - The fisherman is small and does not act; there is no character moment.
 - The warm wash spreads only along the plane's path, so the right half stays cool until late.

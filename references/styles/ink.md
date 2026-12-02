@@ -69,7 +69,31 @@ up and grabs hat (`GRAB`) | 2.4+ man turns red, shakes fist; pigeon flies off wi
 - Beats: 0–2 set-up (character doing a normal thing), 2–6 build (two small disturbances, each with a take),
   6–8.5 the big gag, 8.5–end held reaction pose with boil.
 - For cuts, draw a second background into another pair of canvases at load and switch by time.
-- Add a `score.js` (old-cartoon style: plucks, slide whistle, woodblock) — copy the structure of a 10 s example.
+- Add sound with a `cues.json` (see "Sound" below).
+
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is an old-cartoon title card or a lettered panel.
+- Card: a cream panel with `shape(P, PAL.cream, {...})` and a pen border from `edges()` (corners overshoot a
+  little). A small scroll or flourish drawn with `pen()` at the ends fits the period.
+- Letters: a bold serif or bold sans from the system, filled in `INK` on the ink plate `K`, so `present()`
+  gives the words the same colour offset, grain, flicker, scratches and vignette. Boil the words with the
+  characters: move each word 1 px with a seed from `BOIL`.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450, dark ink on cream for high
+  contrast. Keep away from the corners (vignette and gate mask) and off the hero's face.
+- In and out on 12 fps (`tc`): pop in with a short squash-and-stretch, hold, then cut or pop out. Each
+  caption stays at least ~1.5 s (2–3 words a second). Keep flicker small so the words never dip too dark.
+- Keep caption times with `HIT`, `GRAB` and the other beats, and draw them from `t` only.
+
+## Sound
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits for an old cartoon: `tune` pluck or marimba as a bouncy theme, `slide` for a
+fall or a take, `boing` for a bounce, `click` for small knocks, `steps` soft for tiptoes, `thud` for the
+hit. For a music bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and
+length at the top).
 
 ## What must stay true
 1. Dip-pen lines that swell with direction and taper (`pen` with `nib`), boiling on 12 fps.
@@ -85,7 +109,9 @@ up and grabs hat (`GRAB`) | 2.4+ man turns red, shakes fist; pigeon flies off wi
 - Flicker is random per frame (from `h2(f, ...)`): fine, but very bright flicker frames can trip the render
   tool's glitch scan. Keep its range small.
 - Large flat lawn areas read as empty at 360 px (the bottom third in the example). Add props or move the ground line.
-- Text: the newspaper is drawn shapes, not font text. Keep it that way.
+- Background text: the newspaper is drawn shapes, not font text. Keep fake print like that so it never
+  spells a word or brand by accident. This is about background texture only; captions are fine (see
+  "Captions in this style").
 
 ## Review checklist
 - 360 px: hero's face and take readable? The gag object (hat, plane) visible? Colours still distinct after grain?

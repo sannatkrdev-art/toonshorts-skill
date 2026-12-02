@@ -69,6 +69,34 @@ Beats: 0–2 old man shuffles in, sighs | 2.4–4.1 tips the can, four drops fal
 8. Keep the top band calm: the example sky uses `calm = smooth(380, 520, y)` to make strokes there smaller and
    quieter. Do the same.
 
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is painted.
+- Painted letters: draw the words into an offscreen 2D canvas (bold sans), sample that mask on a grid, and
+  add short `Strokes.seg` / `Strokes.dab` marks where it is filled, 10–14 px wide, following the letter
+  direction. Build one list per caption at load, give the strokes `birth` times that sweep left to right
+  (default reveal mode), and draw that `Layer` only while the caption is on.
+- Back the words with a calm patch of a few big strokes in one light colour (a cream band), so the busy
+  field does not eat the letters. Dark letters on light paint, or light on dark, for high contrast.
+- Size and place: letters 64–80 px tall, at most two lines, inside x 90–990, y 450–1450. Keep them off the
+  hero. Strokes thinner than about 6 px turn to noise at 360 px.
+- In and out: the letters paint on over 0.4–0.8 s and boil with the rest; on exit stop drawing the layer
+  on a cut, or paint the cream band over them. Each caption stays at least ~1.5 s (2–3 words a second).
+  Keep caption times with the beats in `film.js`; everything comes from `t` only.
+- If painted letters do not read at 360 px, use a second 1080x1920 2D canvas on top (bold sans in paint
+  colours on a soft brushed card).
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+The example's `score.js` makes `score.wav` with its own synth code (wind, clinks, drops, pad, chime).
+Its times are written at the top of the file and match the beat times in `film.js`; change both together.
+For a new film, edit that `score.js`, or write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue types: `bed` (room,
+wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`,
+`thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits here: `bed` wind,
+`pad` that swells on the change, `steps` soft, `riser` under the repaint, `tune` pluck or bell, `chime`.
+
 ## What must stay true
 1. Every mark is a shader brush stroke with bristles, dry tail and height (`FS`), never flat fills.
 2. Height map lit from the top-left + canvas weave (`FC`).

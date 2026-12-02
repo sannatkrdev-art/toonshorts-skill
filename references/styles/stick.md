@@ -62,7 +62,33 @@ The example is a 4 s plane throw. For a real story:
 - Lay out beats: 0–2 set-up (who, where, the problem), 2–7 build (2–3 tries that fail, each with a mark),
   7–10 surprise, 10–12 held end pose with a small loop.
 - Add cuts by switching `S`, `TX`, `TY` per beat (close-up = bigger `S`), or ease them with `track` for a push-in.
-- Add a `score.js` (copy one from a 10 s example) for sound.
+- Add sound with a `cues.json` (see "Sound" below).
+
+## Captions in this style
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is plain explainer text that matches the clean lines.
+- Look: a bold system sans in `COL.ink` on the off-white background, with the key word in the accent
+  colour or underlined with `line(X, pts, 7, COL.acc)`. If the area behind is busy, put it on a rounded
+  card: `shape(X, rrect(...), COL.bg, 7)`.
+- Draw it in screen pixels: reset the transform (`X.setTransform(1, 0, 0, 1, 0, 0)`) before drawing, like
+  `marksScreen`, so the room scale `S` does not resize it.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450, dark on light for high
+  contrast. Above the figure's head (y 450–650) is the usual spot; never over the face.
+- In and out: smooth 30 fps like the rest. Slide up 30 px and pop in with `eBack` over about 0.25 s, add a
+  small `star4` sparkle when it lands, fade out over 0.2 s. Each caption stays at least ~1.5 s
+  (2–3 words a second).
+- Keep a caption list next to the beats and draw it from `t` only, with `track` or easing on `t`.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `pop` for each caption and sparkle, `whoosh` for a throw or swing,
+`click` for ticks, `boing` for a fail, `chime` for "done", `tune` pluck as a light theme. For a music
+bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and length at the top).
 
 ## What must stay true
 1. Uniform thick round-capped black lines; round white head with a tiny expressive face.
@@ -83,4 +109,4 @@ The example is a 4 s plane throw. For a real story:
 - 360 px: face expression readable? Pose readable as a silhouette? Accent props easy to spot?
 - Full size: line widths equal, no gaps at joints, hands and feet attach, marks not covering the face.
 - Each beat has one clear action and one mark.
-- Top 430 px and bottom 420 px calm; no text needed to understand the story.
+- Top 430 px and bottom 420 px calm. The pictures alone tell the story; captions add the fact.

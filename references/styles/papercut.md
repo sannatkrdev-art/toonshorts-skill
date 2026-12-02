@@ -59,7 +59,8 @@ down); the kit flips y for three.js.
 - `src/post.js` — `makePost(renderer, W, H)`: depth-of-field from the depth buffer (narrow focus band,
   optional tilt-shift `uTilt`), bloom, ACES, saturation and contrast lift, vignette, grain. Same file as
   minitown and bricks, with a different grade.
-- `score.js` — paper rustle per wave, pour, dog yip, bell, moo; timed from `timeline.js`.
+- `score.js` — code-made sound written by hand in that file (paper rustle per wave, pour, dog yip,
+  bicycle bell, moo); timed from `timeline.js`.
 
 On 2s: `TL.quant(t)` drives `setTime`; the camera and grain use real `t`.
 Randomness: `rng(seed)` for textures, `hash(k, id)` for jitter, `hash(id, ...)` for UV offsets. Nothing
@@ -94,6 +95,35 @@ reads the clock.
 
 Palette: warm, dusty, mid-saturation craft paper (ochre, terracotta, teal, marigold, cream). Never pure
 white or black; ink is `0x2a1b14`. Each piece needs a darker and a lighter partner colour for folds.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Make
+it a cut-paper card that lives in the diorama.
+- Card: `piece(g, rr(...), C.cream, { z })` on a high `z`; it gets a wobbly edge and a real soft shadow.
+  Pin it with `brad()`.
+- Letters: draw the words into a canvas (bold rounded sans, ink colour `C.ink`), make a
+  `THREE.CanvasTexture` from it and put it on a plane just in front of the card (transparent, same `z`
+  gap rules). Letters cut as real `piece` outlines also work for one or two big words.
+- Keep the card inside the focus band (near the puppet's layer) or the depth of field blurs it.
+- Size and place: 64–80 px letters on the final frame, at most two lines, inside x 90–990, y 450–1450.
+  Keep it off the puppet's face; the sky just under y 450 or the ground area are usual spots.
+- In and out on 2s: register the card group with `J()` so it gets the same per-pose jitter, slide it in
+  from off-frame with `track()` + `backOut`, or grow it with `scl()` from 0. Exit the same way. Each
+  caption stays at least ~1.5 s (2–3 words a second).
+- Put caption times in `src/timeline.js` and drive them from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example's `score.js` makes `score.wav` with its own synth code and reads its beat times from
+`src/timeline.js`. For a new film, edit that `score.js`, or write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue types: `bed` (room,
+wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard, squeak), `whoosh`,
+`thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits here: `bed` city
+or wind, `tune` pluck or marimba, `rustle` as a caption card slides in, `whoosh`, `boing` for a shrug,
+`chime` at the end.
 
 ## What must stay true to the look
 

@@ -19,6 +19,10 @@ Render in place (from this folder; no sound of its own):
 - One still: `node tools/still.js film.html 2 out/a.jpg 0.5`
 - Full segment: `node tools/render.js film.html out/ink.mp4`
 
+Sound: no `score.js` here. Write a `cues.json` and run `node tools/score.js cues.json out/score.wav` (see
+the sample `cues.json` in the project); cues that fit: tune pluck, slide, boing, click, thud. For a
+code-made music bed, reuse `examples/music/score.js`.
+
 Weak spots:
 - The gentleman is about 25% of frame height; the hat and pigeon are small at 360 px.
 - The bottom third is a plain lawn with little happening.

@@ -76,8 +76,7 @@ The example is a 4 s fly-through with no real character. To make a story film:
    eye like `EYE`/`IRIS`) for a strong read at 360 px.
 5. Add scene changes by swapping boards (`BG`) with a paper-tear wipe: a big torn `makePiece` that slides
    across.
-6. Sound: none in the example. Make a `score.js` (copy one from a 10 s example) with paper rustles on
-   each pose change and tape rips.
+6. Sound: none in the example. Write a `cues.json` (see "Sound" below).
 
 ## Designing a new scene
 
@@ -87,6 +86,33 @@ The example is a 4 s fly-through with no real character. To make a story film:
    torn edges and scissor-cut edges.
 4. Add 3-5 "found" objects (eye, hand, bird, stamp) and stick or tape them on.
 5. Leave the top 430 px as one calm sheet; keep busy textures in y 450-1450.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. Here
+a caption is a ransom-note line of torn paper strips.
+- One strip per word or per 2–3 words, each a `makePiece` (torn) or `pathPiece` (scissor cut) painted with
+  a different paper: `texSolid` in a loud `COL` colour, `texKraft`, `texNews` with a plain patch, white.
+  Inside the paint function fill the letters with a bold system sans (vary weight and case a little per
+  strip), dark on light or white on a loud colour, for high contrast. Build all strips once at load.
+- Place them with `put(strip, x, y, { rot, lift })`, a small different turn per strip, and hold them with
+  `tape(...)`. Jitter them per pose with `J(id, n, amp)` like every other piece.
+- Size and place: letters 64–80 px, at most two lines, inside x 90–990, y 450–1450. Keep strips off the
+  hero; the calm sheet just under the top band is a good spot.
+- In and out at 10 poses a second (`n`): peel each strip on (lift 1 → 0 over 2–3 poses, one strip after
+  another), hold, then peel off or tear away. Each caption stays at least ~1.5 s (2–3 words a second).
+- Keep a caption list next to the beat times and draw it from `t` (through `n`) only.
+- The "no real words" rule in Pitfalls is for background texture only. Captions must spell the real words.
+
+## Sound
+
+The example has no sound of its own and no `score.js`. Write a `cues.json` and run
+`node tools/score.js cues.json out/score.wav` (see the sample `cues.json` in the project). `tools/score.js`
+knows only these cue types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass),
+`steps` (soft, hard, squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`,
+`rustle`, `rip`. Good fits here: `rustle` on pose changes and each strip that peels on, `rip` for tape and
+paper tears, `pop` for pieces that land, `click` for stamps, `tune` marimba as a light theme. For a music
+bed made in code, reuse `<skill>/examples/music/score.js` (change tempo, chords, tune and length at the top).
 
 ## What must stay true to the look
 
@@ -105,7 +131,9 @@ The example is a 4 s fly-through with no real character. To make a story film:
   changes every later draw. `frame()` resets the transform and modes at the start — keep that.
 - The look can turn into noise: too many textures at the same size. Keep one big calm sheet behind and
   vary scale.
-- Text: `texNews` draws fake lines, not words. Do not add real words or logos.
+- Background text: `texNews` draws fake lines, not words. Keep background newsprint, stamps and scraps
+  free of real words and logos, so fake print never spells a word or brand by accident. This rule is for
+  background texture only; it does not mean "no captions" (see "Captions in this style").
 - The jitter must use `n` (the pose), not `t`, or it shimmers every frame.
 
 ## Review checklist (360 px and full-size sheets)
@@ -113,5 +141,5 @@ The example is a 4 s fly-through with no real character. To make a story film:
 - 360 px: the hero (character or plane) stands out from the busy board; it has the strongest contrast.
 - Full size: torn rims and halftone dots crisp, not blurry; shadows under every piece.
 - Pieces hold for 3 frames and jump between poses; nothing slides smoothly except what you chose.
-- Top band calm; no fake text big enough to look like real words.
+- Top band calm; no background fake text big enough to look like real words (captions are separate).
 - No piece is cut off by a missing `PAD` (shadows clipped at piece canvas edges).

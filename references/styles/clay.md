@@ -48,8 +48,8 @@ used for the renderer, uniforms and the post passes). No meshes.
   - `window.CAM_OVERRIDE` lets you test other camera angles without editing `shotCam`.
 - `src/post.js` — `makePost(renderer, W, H, SS)`: depth-of-field from the alpha depth (CoC, golden-angle
   bokeh gather at half size), small bloom, ACES, saturation, contrast, warm tint, vignette, grain.
-- `score.js` — code-made sound (kalimba plucks, squelches, slide whistle, thumb squish, quack) timed
-  from `src/timeline.js`. `node score.js` writes `score.wav`.
+- `score.js` — code-made sound written by hand in that file (plucked tune, squelches, a falling whistle,
+  thumb squish, a toy quack), timed from `src/timeline.js`. `node score.js` writes `score.wav`.
 
 On 2s: `TL.quant(t)` floors time to 1/12 s for the clay only. The camera, post grain and focus use the
 real `t`, so the frame rate stays 30 fps.
@@ -100,10 +100,38 @@ NaN and precision guards already in the code (keep them):
 8. Scene: change the mat colours in `tableColor()` and the wall in `wallColor()`. Keep a warm key from the
    upper left (`KEYDIR`) and a rim from behind (`RIMDIR`).
 9. Camera: start from `shotCam()`; keep the hand-held breathing and add a jolt on each impact.
-10. Sound: copy `score.js`, change the cue list to your `TL` names.
+10. Sound: see "Sound" below.
 
 Palette: saturated clay primaries (yellow, orange, pink, blue) on a dark green mat and a warm beige wall.
 Albedo values stay below about 0.95; white clay is cream, black is very dark grey.
+
+## Captions in this style
+
+A "captioned silent fact" (12–20 s, no voice) needs a caption of about 6–8 words on screen at a time. The
+shader has only 19 blob slots, so do not model letters in the SDF. Draw captions on a second 1080x1920 2D
+canvas stacked exactly on top of the WebGL canvas (the render tools screenshot the page, so both are
+captured). Draw it after `post.render()`, so depth of field never blurs the words.
+- Look: clay letters. A fat rounded bold sans in a clay colour (cream, yellow or pink), a darker rim of
+  the same hue, a soft shadow down-right and a lighter highlight up-left (three offset fills), so the
+  words look pressed from the same clay under the same warm key light.
+- Size and place: 64–80 px, at most two lines, inside x 90–990, y 450–1450. The top of the frame is plain
+  wall, so the band just under y 450 to about y 650 is a calm spot; keep words off the character's face.
+- Motion on 2s: position the caption with `TL.quant(t)` and add 1–2 px of per-pose wobble per letter from
+  `hash(k, i)`, like the clay chatter. Enter with a squash pop (`backOut`, y scale about 0.6 → 1.1 → 1),
+  exit with a squash down. Each caption stays at least ~1.5 s (2–3 words a second).
+- Keep a caption list in `src/timeline.js` next to the other beats and draw it from `t` only.
+- Any rule about fake or unreadable text (signs, labels, print in the background) is for background
+  texture only, so it never spells a word or brand by accident. It never means "no captions".
+
+## Sound
+
+The example's `score.js` makes `score.wav` with its own synth code and reads its beat times from
+`src/timeline.js`. For a new film, edit that `score.js` (change the cue times to your `TL` names), or write
+a `cues.json` and run `node tools/score.js cues.json out/score.wav`. `tools/score.js` knows only these cue
+types: `bed` (room, wind, rain, city, hum), `pad`, `tune` (pluck, marimba, bell, bass), `steps` (soft, hard,
+squeak), `whoosh`, `thud`, `pop`, `boing`, `chime`, `riser`, `click`, `slide`, `rustle`, `rip`. Good fits
+here: `bed` room, `tune` pluck or marimba, `thud` for landings, `boing` and `slide` for squashy moves, `pop`
+for each caption, `chime` at the end.
 
 ## What must stay true to the look
 
