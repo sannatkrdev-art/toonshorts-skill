@@ -14,6 +14,7 @@ All sources were read on **2 December 2026** unless a line gives another date. P
 
 ## Contents
 
+- [Recommended voice set-up: ElevenLabs](#recommended-voice-set-up-elevenlabs)
 1. [Own voice or AI voice](#1-own-voice-or-ai-voice)
 2. [Text-to-speech tools and what their licences allow](#2-text-to-speech-tools-and-what-their-licences-allow)
 3. [Hindi and Hinglish voices](#3-hindi-and-hinglish-voices)
@@ -26,6 +27,89 @@ All sources were read on **2 December 2026** unless a line gives another date. P
 10. [The no-voice option](#10-the-no-voice-option)
 11. [Other languages on YouTube: auto-dubbing and multi-language audio](#11-other-languages-on-youtube)
 12. [Checklist before export](#12-checklist-before-export)
+
+---
+
+## Recommended voice set-up: ElevenLabs
+
+For a narrated film the skill's recommended path is ElevenLabs through `scripts/voice.py`. Why: one request gives
+the voice **and** the time of every word, so the film's shots and captions follow the voice with no manual timing;
+the voices sound natural; and its newer models read Hindi. It is not free for monetised videos (see the licence
+line below). Your own voice is still the safest and cheapest choice (section 1); the free fallbacks are at the end
+of this section.
+
+All facts here were read on **2 December 2026** from the ElevenLabs docs and pricing pages linked below.
+
+**Get a key (once).**
+1. Make an account at [elevenlabs.io](https://elevenlabs.io). Open your account's API keys page (Developers > API
+   keys) and create a key. You can limit a key to some endpoints and give it a credit limit
+   ([authentication docs](https://elevenlabs.io/docs/api-reference/authentication)). Do both.
+2. In **your own terminal**, not in a chat with any AI: `export ELEVENLABS_API_KEY=your-key`. Add that line to
+   `~/.zshrc` (macOS) or `~/.bashrc` (Linux) to keep it. `voice.py` reads the key only from this variable and never
+   prints or saves it. `scripts/setup.sh` says only whether it is set.
+
+**Make the voice.**
+```
+python3 <skill>/scripts/voice.py --list-voices --lang hi          # name, id, accent, languages
+python3 <skill>/scripts/voice.py script.json . --voice "<name or id>" --lang hi
+node tools/score.js cues.json out/score.wav
+python3 <skill>/scripts/mix.py . out/score.wav auto out/mix.wav   # sound ducks under the voice
+node tools/render.js film.html out/film.mp4 out/mix.wav
+```
+`voice.py` writes `voice.wav`, `voice.json` (start and end of every line and word) and `voice.js` (the same data for
+the film page). In the film, `lib/timing.js` turns it into shot times and word-by-word captions; see
+`examples/narrated/`. Script format: one line per sentence, each with a shot name, in `script.json`:
+`{"lines": [{"shot": "hook", "text": "..."}, ...]}`.
+
+**Model.** `voice.py` uses `eleven_multilingual_v2` by default: ElevenLabs calls it the most stable on long-form
+speech, and it covers Hindi and English. `eleven_v4` is newer, covers 90+ languages including Hindi, and is also
+listed for quality; try it with `--model eleven_v4` ([models page](https://elevenlabs.io/docs/models)). Not tested
+for this file: which one sounds better in Hindi or Hinglish. Listen to both on your script.
+The timing endpoint is `POST /v1/text-to-speech/{voice_id}/with-timestamps`; it returns the audio and the start and
+end time of every character ([API reference](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps)).
+
+**Picking a voice.**
+- Hindi or Hinglish: `--list-voices --lang hi` lists voices that ElevenLabs marks as verified for Hindi. Prefer an
+  Indian-accent voice for Hinglish; an English voice reading Hindi words sounds foreign.
+- English: any voice; for an Indian audience an Indian-English accent often sounds closer to home. Test two or three.
+- Keep one voice for the whole channel. It becomes part of the brand.
+
+**Hinglish: Roman or Devanagari?** The ElevenLabs docs do not say which works better for mixed Hindi and English.
+**Test both** on one line: Roman ("Yeh sirf 10 rupaye ka tha") and Devanagari ("यह सिर्फ़ 10 रुपये का था"), and keep
+English words in English letters. Write numbers as you want them said. If a word comes out wrong, re-spell it or
+split the sentence. `voice.py` sends the text exactly as written.
+
+**Cost, in plain numbers** ([pricing page](https://elevenlabs.io/pricing), read 2 Dec 2026). About 1 credit per
+character on standard models, so about 1,000 characters is about 1 minute of speech.
+
+| Plan | Price a month | Credits a month | Rough minutes | Enough for |
+| --- | --- | --- | --- | --- |
+| Free | $0 | 10,000 | about 10 | tests only (see licence) |
+| Starter | $6 ($1 the first month) | 30,000 | about 30 | about 60 Shorts of 30 s |
+| Creator | $22 ($11 the first month) | 121,000 | about 121 | daily posting with retakes |
+
+A 30-second Short is about 75 words, about 450 characters, so about 450 credits per take. Retakes cost credits too.
+
+**Licence (read this before you post).** The ElevenLabs help centre says: "The free plan does not include a commercial
+license and cannot be used for any commercial purpose", and on a free plan you must credit ElevenLabs by putting
+"elevenlabs.io" or "11.ai" in the title of the content. "All paid plans include a commercial license", and content
+made outside a paid subscription "cannot be used commercially" even if you upgrade later
+([help centre](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)).
+So: **for a monetised channel, or one you plan to monetise, make every voice you post on a paid plan (Starter or
+higher).** Free-plan voices are for testing.
+
+**AI-voice disclosure.** See section 4. A cartoon narrated by a stock AI voice is not a realistic fake of a real
+person, but YouTube's page does not name stock AI narrators. If unsure, tick the AI disclosure; YouTube says it does
+not limit reach or earnings. Never clone a real person's voice without their written permission.
+
+**Free fallbacks (they sound worse).**
+- `--engine say` uses the voices built into macOS. Free and offline, but robotic, and the licence is reported as
+  personal, non-commercial use only (section 2). Good for a draft to time the film; replace before posting.
+- `--dry-run` (or `--engine none`) makes a silent track and estimated word times (`--wps 2.6` words per second),
+  so the whole film, captions included, can be built and checked before any voice exists. When the real voice is
+  made, run `voice.py` again: the film follows the new times by itself.
+- Your own voice (section 1): record it, then get word times as in section 6, step 3, and write them in the same
+  `voice.json` shape (`lines` with `start`, `end`, `words`), or use `--dry-run` times and nudge them by hand.
 
 ---
 
@@ -60,7 +144,7 @@ A fair starting plan: record your own voice for the first ten videos. If recordi
 
 | Tool | Cost | Monetised videos? | Source and trust |
 | --- | --- | --- | --- |
-| **ElevenLabs, Free plan** | $0, 10,000 credits a month (about 10 minutes) | **Not shown as included.** The pricing page lists "Commercial License" as something the Starter plan adds on top of Free. Several 2026 guides say the free plan is non-commercial and needs attribution. | [Pricing page](https://elevenlabs.io/pricing), primary. The non-commercial wording: [Oakgen](https://oakgen.ai/blog/free-text-to-speech-commercial-use) (13 Aug 2026), secondary. Check the terms. |
+| **ElevenLabs, Free plan** | $0, 10,000 credits a month (about 10 minutes) | **No commercial licence.** The help centre says the free plan "cannot be used for any commercial purpose" and needs "elevenlabs.io" or "11.ai" in the title of the content. | [ElevenLabs help centre](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), primary. |
 | **ElevenLabs, Starter** | $6 a month ($5 if paid yearly), 30,000 credits (about 30 minutes) | The pricing page lists a commercial licence on this plan. | [Pricing page](https://elevenlabs.io/pricing), primary. |
 | **Sarvam AI (Bulbul v3)** | ₹100 free credits for verified users, then ₹3 per 1,000 characters | **Yes, per its own docs**, including audio made with the free credits. Rights to audio you already exported stay with you. | [Sarvam commercial licensing docs](https://docs.sarvam.ai/api/getting-started/commercial-licensing), primary. |
 | **Google Cloud Text-to-Speech** | A monthly free allowance per voice type (reported as 1 million characters for Neural2 and 4 million for Standard). Needs a billing account. Use above the allowance is charged. | Reported as allowed in media such as video, under Google Cloud's terms. | [FreeInsteadOf](https://freeinsteadof.com/blog/free-text-to-speech) (22 Oct 2026) and [Oakgen](https://oakgen.ai/blog/free-text-to-speech-commercial-use), secondary. Check Google's pricing and terms pages. |
@@ -85,7 +169,7 @@ What a Short costs in characters: a 110-word script is roughly 600 to 700 charac
 | **Sarvam AI Bulbul v3** | Built for Indian languages. Clear commercial terms. Low cost. | [Sarvam docs](https://docs.sarvam.ai/api/getting-started/commercial-licensing), primary. Voice quality not tested for this file. |
 | **Google Cloud / Azure Hindi voices** | Both have `hi-IN` voices. One 2026 guide says the hosted services handle code-switched text better than most open models. | [One guide](https://ai.techwaveacademy.com/guide/audio.html), secondary, one source. |
 | **Kokoro-82M** | Four Hindi voices (2 female, 2 male). The model's own page grades all four **C** and says non-English support may be "absent or thin". Fine for a test, weak for a channel voice. | [Kokoro voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md), primary. |
-| **ElevenLabs** | Multilingual voices on paid plans. | [Pricing page](https://elevenlabs.io/pricing). Hindi quality not tested for this file. |
+| **ElevenLabs** | `eleven_multilingual_v2`, `eleven_v3` and `eleven_v4` all list Hindi. Word timings come with the voice (see the recommended set-up above). Commercial use needs a paid plan. | [Models page](https://elevenlabs.io/docs/models), primary. Hindi quality not tested for this file. |
 
 Tips for Hinglish with an AI voice:
 
@@ -134,9 +218,9 @@ Make the voice **before** the animation. The words set the clock.
 
 1. **Lock the script.** One sentence per line. Each line has a picture (see `references/story-formula.md`).
 2. **Record or generate the voice** as one file. Leave natural gaps.
-3. **Get word times.** A free speech-to-text tool that runs on your computer can give the start and end time of every word (one published pipeline uses faster-whisper for this: [Kreelux](https://kreelux.com/resources/roblox-story-shorts-claude-blender)). Save them as a small JSON file. If you cannot, mark each sentence's start by hand in any audio editor.
+3. **Get word times.** With ElevenLabs, `scripts/voice.py` gets them with the voice (see the recommended set-up). For your own recording, a free speech-to-text tool that runs on your computer can give the start and end time of every word (one published pipeline uses faster-whisper for this: [Kreelux](https://kreelux.com/resources/roblox-story-shorts-claude-blender)). Save them as a small JSON file. If you cannot, mark each sentence's start by hand in any audio editor.
 4. **Build the timeline from the sentences.** Each shot starts 2 to 4 frames **before** its sentence starts, so the picture leads the voice slightly.
-5. **Set the film length from the audio.** `window.DUR` = voice length + about 0.4 seconds for the loop (see `references/build-rules.md`).
+5. **Set the film length from the audio.** `window.DUR` = voice length + a short held end pose. With `lib/timing.js`, `Timing.create(window.VOICE, { hold: 1.2 })` does this; use a shorter hold (about 0.4 s) when the end must loop straight back to the start (see `references/build-rules.md`).
 6. **Hit the key word.** The reveal picture lands on the exact word that names it. Pops, zooms and number changes land on words too.
 7. **Put the same times in the sound cues.** The kit's `tools/score.js` reads cue times from `cues.json`. Keep picture times and cue times in one place so they never drift.
 8. **Check with the sound off, then with the picture off.** Each should still make sense.

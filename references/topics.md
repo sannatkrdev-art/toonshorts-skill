@@ -5,6 +5,7 @@ It has 20 niches, the proof behind each one, the title patterns that work, how t
 
 All numbers were read on **2 December 2026** unless a line gives another date.
 Full working notes and every source are in `research/topics-notes.md`.
+To research a topic live (what is working this week, finding the story, checking facts), follow [`research.md`](research.md).
 
 **Read this first.** No niche promises views. Most Shorts from small channels stay small. In one study of 85,140 Shorts, the middle Short from a channel with 1,000 to 10,000 subscribers got 1,700 views, and only 4.8% passed 100,000 ([Returbe](https://returbe.com/blog/what-youtube-shorts-get-the-most-views), published 6 Nov 2026). Channels under 1,000 subscribers were not in that study, and that is where every new channel starts. This file shows where the odds are better. It does not remove the risk.
 

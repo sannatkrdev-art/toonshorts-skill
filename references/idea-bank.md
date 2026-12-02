@@ -11,6 +11,8 @@ How to read a line:
 - **(numbers differ between sources)** is written right after a figure when sources disagree about it. Say "about" or give the range on screen, and use the figure from the primary source you check. Do not present one number as settled.
 - People and brands are described, not always named. The source link gives the name.
 
+To find a fresh idea instead, or to check one again with live search, follow [`research.md`](research.md).
+
 How the ideas were checked. Every link was opened by a script on 2 December 2026 and the key names and numbers in the line were found on the page. That is a first check, not a full one. Before you animate an idea, do the five-step check in [topics.md section 6](topics.md#6-how-to-check-a-fact-before-you-animate-it). Most links go to Wikipedia: use its footnotes to reach the original source. The full method and its limits are in `research/topics-notes.md` section 6.
 
 ## Contents

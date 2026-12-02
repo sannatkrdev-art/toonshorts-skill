@@ -26,6 +26,8 @@ Page rules:
   textures too (paper, canvas weave, grain). System fonts are allowed but look different on each machine.
 - three.js is loaded through an import map that points at `./node_modules/three/...`. In a project,
   `node_modules` is a link to the skill's shared packages, made by `new_project.sh`.
+- A narrated film also loads `voice.js` (from `scripts/voice.py`) and `lib/timing.js` with classic script tags
+  before its own code, and takes its shot times and `window.DUR` from them (see `examples/narrated/`).
 - Clamp `t` inside `seek`: `t = Math.min(Math.max(t, 0), DUR - 1e-4)`.
 
 ## 2. Determinism (every frame is a pure function of t)

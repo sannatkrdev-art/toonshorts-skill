@@ -356,3 +356,21 @@ Checked against Wikipedia page text on 2 Dec 2026 (downloaded through the public
 - YouTube's advertiser-friendly guidelines page was not read.
 - Sponsor, client or UGC rates for small animated pages: no trustworthy source found, so none are given.
 - The "had the rope cut" detail in the 1854 lift story (not on the page text read today).
+
+---
+
+## Integrations: ElevenLabs voice and Exa research (read 2 December 2026)
+
+ElevenLabs (all primary, elevenlabs.io):
+- Text to speech with timestamps: `POST https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps`, JSON body `text`, `model_id` (default `eleven_multilingual_v2`), `voice_settings` (`stability`, `similarity_boost`, `style`, `use_speaker_boost`, `speed`), `previous_text`, `next_text`, `language_code` (not supported by multilingual v2); query `output_format` (e.g. `mp3_44100_128`, `pcm_24000`, `wav_24000`; 44.1 kHz PCM/WAV need the Pro tier, 192 kbps MP3 needs Creator). Response: `audio_base64`, `alignment` and `normalized_alignment` with `characters`, `character_start_times_seconds`, `character_end_times_seconds`. https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- Auth header `xi-api-key`; keys can be limited by endpoint scope, credit quota and IP allowlist. https://elevenlabs.io/docs/api-reference/authentication
+- Voices list: `GET https://api.elevenlabs.io/v2/voices` with `search`, `page_size` (max 100), `next_page_token`, `language`, `accent`, etc.; voices carry `labels` and `verified_languages`. https://elevenlabs.io/docs/api-reference/voices/search
+- Models: `eleven_v4` (90+ languages incl. Hindi, 100,000 chars/request), `eleven_v4_turbo`, `eleven_v3` (70+ incl. Hindi, 5,000 chars), `eleven_multilingual_v2` (29 incl. Hindi, 10,000 chars; "most stable on long-form"), `eleven_flash_v2_5` (32 incl. Hindi), `eleven_flash_v2` (English only). https://elevenlabs.io/docs/models
+- Pricing page: Free $0 / 10k credits; Starter $6 ($1 first month) / 30k, "Commercial License"; Creator $22 ($11 first month) / 121k; Pro $99 / 600k; Scale $299 / 1.8M; Business $990 / 6M. About 1 credit per character on standard models. https://elevenlabs.io/pricing
+- Licence: "The free plan does not include a commercial license and cannot be used for any commercial purpose." Free-plan content must credit "elevenlabs.io" or "11.ai" in the title. "All paid plans include a commercial license, provided you're not using Beta Services." Content made outside a paid subscription "cannot be used commercially". https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+- Hinglish Roman vs Devanagari: no ElevenLabs guidance found. Other vendors differ (Cartesia accepts mixed scripts; Sarvam recommends English words in Latin and Hindi in Devanagari). Advice in the skill: test both. https://docs.cartesia.ai/build-with-cartesia/capability-guides/advanced-capabilities , https://docs.sarvam.ai/api-reference-docs/api-guides-tutorials/text-to-speech/best-practices
+- Not tested against the real API while building the skill (no key in the build environment). The request/response handling in scripts/voice.py follows the documentation above.
+
+Exa:
+- Remote MCP server `https://mcp.exa.ai/mcp`; tools `web_search_exa`, `web_fetch_exa` on by default, `web_search_advanced_exa` opt-in, `agent_run`/`agent_run_status` with a key or OAuth. Keyless mode gives search and fetch at a free rate limit (429 when used up; needs a direct IPv4 connection). Key passed as header `x-api-key`. Claude Code: the docs give `claude plugin install exa@claude-plugins-official`; the HTTP form `claude mcp add --transport http exa https://mcp.exa.ai/mcp` appears in Exa's docs index and directories. https://docs.exa.ai/reference/exa-mcp
+- Pricing: Starter includes $10 of credit at sign-up with no card, resetting to $10 on the 1st of each month (about 2,500 lite searches); search $4 per 1,000 (lite/instant) or $7 (auto/fast); contents $1 per 1,000 pages. Keys at https://dashboard.exa.ai/api-keys . https://exa.ai/pricing

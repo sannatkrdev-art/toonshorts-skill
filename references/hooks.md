@@ -2,7 +2,7 @@
 
 A hook is the first 1 to 3 seconds: the first picture and the first line. This file has 28 hook patterns in seven groups, with an English and a Hinglish example for each, the niches each one fits, and the first frame to draw.
 
-All sources were read on **2 December 2026** unless a line gives another date. Raw notes are in `research/craft-notes.md`.
+All sources were read on **2 December 2026** unless a line gives another date. Raw notes are in `research/craft-notes.md`. To see which hooks are working in your niche this week, use the searches in [research.md](research.md#2-what-is-working-this-week).
 
 ## Five-line summary
 

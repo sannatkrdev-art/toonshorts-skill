@@ -5,6 +5,10 @@
 Each style has a working example in `examples/<slug>/` and a build guide in `references/styles/<slug>.md`.
 Start a film in a style with `scripts/new_project.sh <slug> <project dir>`.
 
+For a narrated film, `examples/narrated/` shows how a film follows a voice: shot times and word-by-word captions
+come from `voice.json` (made by `scripts/voice.py`) through `lib/timing.js`. The same two lines work in any style
+that uses a 2D canvas; for three.js styles, draw the captions on a 2D canvas laid over the WebGL one.
+
 The first 8 are full 10 s story films with their own code-made sound. The last 8 are 4 s segments from one
 video where a paper plane flies through 8 worlds; to use one for a full film, follow the "make it a full
 story film" part of its guide.

@@ -594,7 +594,7 @@ SOURCE:          [LINK, AND THE ARITHMETIC FOR ANY NUMBER YOU WORKED OUT]
 
 ## 11. From one fact to a script, step by step
 
-Use this with any line from the idea bank in `references/idea-bank.md` (one section per niche).
+Use this with any line from the idea bank in `references/idea-bank.md` (one section per niche), or with a story point found and checked with [research.md](research.md#3-find-the-story-from-a-topic-to-three-surprising-points). Keep the sources in the project's `RESEARCH.md`.
 
 **Step 1. Write the fact as one plain sentence.** Example: "A U-shaped pipe under a sink holds water that blocks sewer gas."
 
