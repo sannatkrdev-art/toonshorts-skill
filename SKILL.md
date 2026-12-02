@@ -23,9 +23,20 @@ Run `<skill>/scripts/setup.sh`. It checks ffmpeg, Node 18+ and Chrome/Chromium a
 node packages. If something is missing, give the user the exact install line it printed and stop until
 it is fixed.
 
+It also reports two optional helpers. **Exa** (web research): if it says "not configured", show the
+user the printed command and let them run it themselves; everything still works without it.
+**ElevenLabs** (voice): it says only whether `ELEVENLABS_API_KEY` is set. Never ask for a key in the
+chat and never write one to a file. If the user wants one, they create it on the provider's site and
+`export` it in their own terminal.
+
 ### 2. Topic (offer choices, then wait)
 Read `references/topics.md` (the niche guide). The 200 ready ideas are in `references/idea-bank.md`,
 one section per niche: read only the section for the niche in play, not the whole file.
+Research with `references/research.md`: use Exa's search and fetch tools if they are present, otherwise
+the built-in web search and fetch (if Exa returns a rate-limit error, switch for the rest of the
+session). Bring back 3 to 5 "working this week" patterns with links and dates, then the surprising
+points. Open every page you cite: a search summary is not a source. Save `RESEARCH.md` in the project
+(claims, sources with dates, what was left out and why) before writing the script.
 - If the user has no topic: ask what they enjoy and which language they post in, then use section 5
   ("How to pick your niche") to suggest 2 or 3 niches with one line of proof each, and 3 ready ideas
   from the idea bank for the niche they pick.
@@ -45,7 +56,9 @@ Read `references/story-formula.md` and `references/hooks.md`.
    part of `references/voice-and-sound.md` now, because captions are designed with the storyboard.
 2. Write 3 hook options (English, plus Hinglish or the user's language if they post in it) and the
    first-frame picture for each.
-3. Write the script as a table: line, seconds, what is on screen. One visual idea per line.
+3. Write the script as a table: line, seconds, what is on screen. One visual idea per line. For a
+   narrated film also write `script.json`: one sentence per line, each with a shot name
+   (`{"lines":[{"shot":"hook","text":"..."}]}`), at about 2.5 words a second.
 4. Run the scoring checklist at the end of `story-formula.md` on your own draft and fix what fails.
 5. Show the user the hooks and the table. Wait for a yes or changes. Write original words; never
    copy another channel's script, characters or art.
@@ -89,9 +102,15 @@ Fix and repeat until you would post it yourself. Weak parts are fixed, reframed 
 Read `references/voice-and-sound.md`.
 - Sound: write `cues.json` from the bible's sound cues and run `node tools/score.js cues.json out/score.wav`
   (or adapt the example's own `score.js`). Put hits on the story beats.
-- Voice (narrated films): the user records their own voice or picks a text-to-speech tool they have the
-  right to use; time the shots to the finished voice file, not the other way round. Mix voice over the
-  score with ffmpeg. Captions: big, few words at a time, inside the safe area.
+- Voice (narrated films): make the voice BEFORE the final timing, so shots follow the words.
+  Recommended: `python3 <skill>/scripts/voice.py script.json . --voice "<name>" --lang hi|en`
+  (ElevenLabs; `--list-voices` to choose; try Hinglish in Roman and in Devanagari and keep the better
+  one). Tell the user plainly: posting on a monetised channel needs a paid ElevenLabs plan; the free
+  plan is for tests only and asks for a credit. Without a key: the user's own recorded voice,
+  `--engine say` (macOS, robotic, a draft only) or `--dry-run` (silent timings to build with).
+  The film loads `voice.js` and `lib/timing.js`, so shots and word-by-word captions follow the voice
+  (see `examples/narrated/`). Then mix: `python3 <skill>/scripts/mix.py . out/score.wav auto out/mix.wav`
+  and render with `out/mix.wav` instead of `out/score.wav`.
 - Commit the project, then render: `node tools/render.js film.html out/film.mp4 out/score.wav`. One
   render at a time. It is restart-safe: run the same command again after a crash.
 - `python3 <skill>/scripts/review.py out/film.mp4` must pass. Read the sheets it writes.
