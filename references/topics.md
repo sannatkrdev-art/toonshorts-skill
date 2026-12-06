@@ -42,13 +42,13 @@ Ranked by how strong the evidence is for a **beginner making animated Shorts**. 
 
 | # | Niche | Evidence | Research | Animation fit | Competition | Good styles |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Odd true history | Strong | Medium | Very high | Medium, rising | `collage`, `papercut`, `stick`, `ink`, `minitown` |
+| 1 | Odd true history | Strong | Medium | Very high | Medium, rising | `collage`, `papercut`, `stick`, `ink`, `minitown`, `roundfolk` |
 | 2 | How it works | Strong | Medium | Very high | Medium | `xray`, `stick`, `minitown`, `pencil` |
 | 3 | What if | Strong | Medium | Very high | High | `cel`, `clay`, `stick`, `popart` |
-| 4 | True story with a twist | Strong | Medium | High | High | `stick`, `cel`, `papercut`, `watercolour` |
+| 4 | True story with a twist | Strong | Medium | High | High | `stick`, `cel`, `papercut`, `watercolour`, `roundfolk` |
 | 5 | Sounds fake, but true | Strong | Low | Medium | Very high | `popart`, `collage`, `type`, `papercut` |
 | 6 | Numbers made visible | Good | Low | Very high | Medium | `type`, `bricks`, `minitown`, `collage` |
-| 7 | Clever escapes and underdogs | Good | Medium | High | Medium | `bricks`, `stick`, `cel`, `ink` |
+| 7 | Clever escapes and underdogs | Good | Medium | High | Medium | `bricks`, `stick`, `cel`, `ink`, `roundfolk` |
 | 8 | Animals | Good (topic), mixed (as animation) | Low | Medium | High | `watercolour`, `clay`, `papercut`, `ink` |
 | 9 | Geography: why a place looks like this | Good | Medium | High | Medium | `papercut`, `collage`, `minitown`, `watercolour` |
 | 10 | Rule-world stories (fiction) | Very strong but fading | None (you invent) | High | Very high | `bricks`, `clay`, `lofi`, `cel` |
@@ -63,7 +63,7 @@ Ranked by how strong the evidence is for a **beginner making animated Shorts**. 
 | 19 | Biography: a famous life in a minute | Thin | Medium | High | Low | `oilpaint`, `pencil`, `collage`, `watercolour` |
 | 20 | Money and business stories | Weak | Medium | Medium | High | `type`, `stick`, `collage`, `popart` |
 
-Style names are the slugs from `references/styles.md` (16 styles: `popart`, `clay`, `xray`, `papercut`, `pencil`, `minitown`, `bricks` (generic toy bricks), `oilpaint`, `stick`, `type`, `ink`, `collage`, `watercolour`, `ascii`, `lofi`, `cel`). They were matched to the "Suits" column there.
+Style names are the slugs from `references/styles.md` (17 styles: `popart`, `clay`, `xray`, `papercut`, `pencil`, `minitown`, `bricks` (generic toy bricks), `oilpaint`, `stick`, `type`, `ink`, `collage`, `watercolour`, `ascii`, `lofi`, `cel`, `roundfolk`). They were matched to the "Suits" column there.
 
 How to read "Evidence":
 

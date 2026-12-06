@@ -7,13 +7,13 @@ entirely in code. No image generator, no video generator, no editor.
 
 It bundles three things in one place:
 
-1. **16 animation styles**, each with a working example you can render and a build guide.
+1. **17 animation styles**, each with a working example you can render and a build guide.
 2. **A researched topic bank**: 20 niches with the proof behind each, and 200 ready ideas, each with a
    link so you can check it.
 3. **The story craft**: story formulas with beat sheets, hook patterns (English and Hinglish), voice and
    sound, a posting plan, and an honest page on money and platform rules.
 
-<p align="center"><img src="assets/styles-grid.jpg" alt="The 16 styles" width="520"></p>
+<p align="center"><img src="assets/styles-grid.jpg" alt="The first 16 styles" width="520"></p>
 
 ## Honest notes first
 
@@ -51,10 +51,12 @@ The skill then goes through nine stages: setup, topic, script, style, storyboard
 sound and render, and a posting pack. It waits for your yes on the script and the storyboard before it
 builds anything.
 
-## The 16 styles
+## The 17 styles
 
 Pop art, clay, X-ray scan, paper cutout, pencil, miniature town, toy bricks, oil paint, stick figure,
-kinetic type, old ink cartoon, collage, watercolour, ASCII terminal, retro anime lo-fi, cel-shaded anime.
+kinetic type, old ink cartoon, collage, watercolour, ASCII terminal, retro anime lo-fi, cel-shaded anime,
+3D roundfolk (simple sticker-head people in a lit, soft-shadowed 3D world; good for true stories).
+(The styles grid picture above shows the first 16; 3D roundfolk is not in it yet.)
 
 A 10-second film is 300 frames. On an Apple-silicon laptop the styles take 0.2 to 2 seconds per frame,
 so one film renders in 1 to 10 minutes. See `references/styles.md` for the full table.

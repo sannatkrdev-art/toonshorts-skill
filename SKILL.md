@@ -1,6 +1,6 @@
 ---
 name: toonshorts
-description: Make a short animated story video (YouTube Shorts / Instagram Reels, 1080x1920) entirely in code, in one of 16 animation styles (pop art, clay, X-ray, paper cutout, pencil, miniature town, toy bricks, oil paint, stick figure, kinetic type, old ink cartoon, collage, watercolour, ASCII, lo-fi anime, cel anime). Helps pick a topic from a researched topic bank of 20 niches and 200 checked ideas, writes the script with proven story formulas and hooks, builds and reviews the film, adds code-made sound, and gives a posting pack. Use when the user asks for an animated Short or Reel, a faceless animation channel or video idea, a story or fact animated, a topic or niche for animated Shorts, or names one of the 16 styles.
+description: Make a short animated story video (YouTube Shorts / Instagram Reels, 1080x1920) entirely in code, in one of 17 animation styles (pop art, clay, X-ray, paper cutout, pencil, miniature town, toy bricks, oil paint, stick figure, kinetic type, old ink cartoon, collage, watercolour, ASCII, lo-fi anime, cel anime, 3D roundfolk). Helps pick a topic from a researched topic bank of 20 niches and 200 checked ideas, writes the script with proven story formulas and hooks, builds and reviews the film, adds code-made sound, and gives a posting pack. Use when the user asks for an animated Short or Reel, a faceless animation channel or video idea, a story or fact animated, a topic or niche for animated Shorts, or names one of the 17 styles.
 ---
 
 # toonshorts

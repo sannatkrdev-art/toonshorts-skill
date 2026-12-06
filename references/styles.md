@@ -1,6 +1,9 @@
-# The 16 styles
+# The 17 styles
 
-![All 16 styles](../assets/styles-grid.jpg)
+![The first 16 styles](../assets/styles-grid.jpg)
+
+(The grid shows the first 16 styles; 3D roundfolk, the 17th, is not in the picture yet. Show the user a still
+from `examples/roundfolk` instead: `node tools/still.js film.html 9.7 out/roundfolk.jpg 0.5` in that folder.)
 
 Each style has a working example in `examples/<slug>/` and a build guide in `references/styles/<slug>.md`.
 Start a film in a style with `scripts/new_project.sh <slug> <project dir>`.
@@ -9,9 +12,9 @@ For a narrated film, `examples/narrated/` shows how a film follows a voice: shot
 come from `voice.json` (made by `scripts/voice.py`) through `lib/timing.js`. The same two lines work in any style
 that uses a 2D canvas; for three.js styles, draw the captions on a 2D canvas laid over the WebGL one.
 
-The first 8 are full 10 s story films with their own code-made sound. The last 8 are 4 s segments from one
+The first 8 are full 10 s story films with their own code-made sound. The next 8 are 4 s segments from one
 video where a paper plane flies through 8 worlds; to use one for a full film, follow the "make it a full
-story film" part of its guide.
+story film" part of its guide. The 17th, 3D roundfolk, is a full 12 s story film with sound from `cues.json`.
 
 Speed is seconds per frame, measured with `tools/bench.js` on an Apple-silicon laptop with its GPU.
 A 10 s film is 300 frames. Machines without a GPU (many Linux servers) can be several times slower,
@@ -38,6 +41,7 @@ and timings), medium (new characters need care), hard (new characters need real 
 | ASCII terminal | `ascii` | The whole picture made of coloured monospace characters on a dark terminal | Tech and AI topics, coder humour, retro computing | canvas 2D (system monospace font) | medium | 0.65 | the topic is tech and the shapes are big and simple |
 | Retro anime lo-fi | `lofi` | 90s anime night city, big moon, lit windows, rain, VHS grain | Late-night mood pieces, music loops, rain, cats, wistful small stories | canvas 2D | medium | 0.99 | you want a cosy night mood with one quiet character |
 | Cel-shaded anime | `cel` | Clean ink outlines, flat fills with one hard shadow, big eyes, golden-hour clouds | Character moments, slice of life, reactions, school and city stories | canvas 2D (jointed rig) | hard | 0.26 | one expressive character carries the story |
+| 3D roundfolk | `roundfolk` | Simple people with flat white sticker heads and dot eyes in a sunlit 3D world with soft ground shadows and focus blur | True stories, history and odd-but-real facts with people, small comedies with a boss, a problem and a pay-off | three.js (toon + ink outlines) | medium | 0.35 | the story is about people and their reactions, told as a true story |
 
 A common weak spot in almost all examples: the hero is only 15-25% of the frame height in wide shots.
 For a new film, frame the key beats closer (see `build-rules.md`, lessons learned).
@@ -267,3 +271,19 @@ Pitfalls
 - Posing is the real cost: many keyframe tracks per gesture.
 - The example's feet sit in the bottom band hidden by captions; frame the character higher.
 - Seams from draw order; keep flash frames short.
+
+## 3D roundfolk (`roundfolk`)
+
+Signature techniques
+- Sticker heads: an unlit white head with a thick ink hull and the face painted on a canvas, projected toward
+  the camera (`stickerHead()` and `faceTo` in `src/folk.js`).
+- Faces by name (`EXPRESSIONS`: dot eyes, thick brows, one small mouth) with automatic blinks and eye darts;
+  poses by name (`POSES`), all through `act(f, {...}, t)`.
+- A lit world: soft 4-band `toon()` material, a 4096 sun shadow map, hemisphere fill, fog, and
+  `outline(scene)` ink lines of constant pixel width on every solid mesh (`src/util.js`).
+- Emotion pops over heads on a 2D overlay (`src/pops.js`), and a drifting camera in every shot.
+
+Pitfalls
+- The 9:16 frame is narrow: two heads overlap easily in a two-shot. Spread people in x, not in depth.
+- Meshes added after `outline(scene)` get no ink line.
+- A person seen from behind shows no face; turn them toward the camera on beats that need the face.

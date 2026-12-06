@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start a film project from one of the 16 style examples (or a blank starter).
+# Start a film project from one of the 17 style examples (or a blank starter).
 #   scripts/new_project.sh <style-slug|blank> <project dir> [seconds]
 # seconds (optional) = the planned film length; BIBLE.md's story table is written for it. The style's code
 # keeps its own length until you change window.DUR (the script prints where).

@@ -234,7 +234,8 @@ export function writeWav(file, { L, R, fadeIn = 0.2, fadeOut = 0.5 }) {
   fs.writeFileSync(file, buf);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// realpath on both sides: the examples reach this file through a tools/ symlink
+if (process.argv[1] && fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   const [cues, out = 'out/score.wav'] = process.argv.slice(2);
   if (!cues) { console.error('usage: node tools/score.js <cues.json> [out/score.wav]'); process.exit(1); }
   const spec = JSON.parse(fs.readFileSync(cues, 'utf8'));
